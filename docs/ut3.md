@@ -646,7 +646,137 @@ Durante el resto del asistente configura: idioma español (España), teclado esp
 **Actividad 3.3 — Arranque dual y reparación de GRUB**
 {: .actividad-titulo}
 
-En un entorno virtualizado, instala Windows y a continuación Linux en el mismo disco para configurar un arranque dual. Simula después un fallo del gestor de arranque (por ejemplo, reinstalando Windows) y documenta el procedimiento para reparar GRUB desde un *live CD*.
+**Actividad individual.** En una máquina virtual de VirtualBox, instala **Windows 11** y a continuación **Ubuntu Desktop 22.04 LTS** en el mismo disco para configurar un **arranque dual** con GRUB. Simula después un fallo del gestor de arranque y **repara GRUB desde el *live CD*** de Ubuntu. Documenta todo en un **manual con capturas de pantalla de cada paso**, igual que en la Actividad 3.2.
+
+!!! info "Por qué Ubuntu 22.04 y no 24.04"
+    Ubuntu 24.04 da problemas gráficos en VirtualBox (pantalla negra al arrancar o al iniciar sesión; ver la Actividad 3.2). La 22.04 funciona sin problemas en VirtualBox, su instalador clásico detecta Windows y permite particionar el espacio libre con la opción **Más opciones**. Además, desde su modo *live* (**Probar Ubuntu**) se repara GRUB sin instalar nada.
+
+En cada fase tienes enlazada una guía de [SomeBooks.es](https://somebooks.es/) con capturas de cada pantalla. Las guías te enseñan **cómo** hacerlo; los **valores** son siempre los de este enunciado. Donde la guía y el enunciado no coinciden, se indica.
+
+**1. Preparación**
+
+- Descarga la ISO de evaluación de **Windows 11 Enterprise** (90 días, gratuita) desde el [Centro de evaluación de Microsoft](https://www.microsoft.com/es-es/evalcenter/evaluate-windows-11-enterprise).
+- Descarga la ISO de **Ubuntu Desktop 22.04** (`ubuntu-22.04.5-desktop-amd64.iso`, o la 22.04.x más reciente) desde [releases.ubuntu.com/jammy](https://releases.ubuntu.com/jammy/) y comprueba su suma SHA-256 con el archivo `SHA256SUMS` de esa página (punto 3.5.3).
+- Comprueba que tu equipo tiene recursos para la VM: 4 GB de RAM libres y unos 40 GB libres en disco (el disco virtual es dinámico y no ocupa los 80 GB desde el principio).
+
+**2. Creación de la máquina virtual.** Desactiva la **instalación desatendida** si el asistente la ofrece. Al elegir *Windows 11 (64-bit)* como tipo, VirtualBox 7 activa por su cuenta **EFI**, **Secure Boot** y un **TPM 2.0** virtual, que son requisitos de Windows 11: no los cambies.
+
+| Parámetro | Valor |
+| --- | --- |
+| Nombre | `UT3-Dual-<apellido>` |
+| Tipo / versión | Microsoft Windows / Windows 11 (64-bit) |
+| Procesador / RAM | 2 núcleos / 4 GB |
+| Disco | VDI, reservado dinámicamente, **80 GB** |
+| Firmware | **UEFI** con Secure Boot y TPM 2.0 (Configuración > Sistema): los activa el asistente |
+| Pantalla | Controladora gráfica **VBoxSVGA**, aceleración 3D **desmarcada**, 128 MB de vídeo |
+| Red | Adaptador 1 en **NAT** |
+
+> 📖 **Guías:** [Crear una máquina virtual paso a paso con VirtualBox](https://somebooks.es/crear-una-maquina-virtual-paso-paso-virtualbox/) (SomeBooks) y el [apéndice «Crear una máquina virtual desde cero»](guia-virtualbox.md#apendice-crear-una-maquina-virtual-desde-cero) de nuestra guía de VirtualBox.
+
+**3. Instalación de Windows 11 (dejando espacio libre para Ubuntu)**
+
+1. Arranca desde la ISO de Windows (pulsa una tecla cuando aparezca *Press any key to boot from CD or DVD*). Idioma español, teclado español.
+2. Elige la instalación **Personalizada** (instalar solo Windows).
+3. En la pantalla de discos, selecciona el *espacio sin asignar* del disco 0, pulsa **Nuevo** e indica **51200 MB** (50 GB). Windows creará además sus particiones de sistema (la **partición del sistema EFI**, la reservada de Microsoft y, según la versión, una de recuperación).
+4. Instala Windows en la partición principal y **deja sin asignar el resto del disco** (unos 30 GB): ahí irá Ubuntu.
+5. Crea una cuenta **local** con tu nombre (en la edición Enterprise, con la opción *Unirse a un dominio en su lugar*).
+6. Ya en Windows, abre una terminal **como administrador** y ejecuta:
+
+    ```powershell
+    powercfg /h off          # desactiva el inicio rápido (deja el disco de Windows en un estado coherente)
+    manage-bde -status C:    # comprueba si BitLocker / cifrado de dispositivo está activo
+    ```
+
+    Si `manage-bde` indica que la unidad está cifrada, desactívalo con `manage-bde -off C:` y espera a que termine antes de seguir.
+
+7. Toma una **instantánea** `Windows instalado`: si algo sale mal después, no tendrás que volver a instalar Windows.
+
+> 📖 **Guía:** [Instalar Windows 11 original, incluso en VirtualBox y ordenadores sin TPM](https://somebooks.es/instalar-windows-11-original-incluso-en-virtualbox-y-ordenadores-sin-tpm/).
+
+!!! warning "Diferencias con la guía"
+    - La guía usa una versión antigua de VirtualBox sin TPM y por eso crea la clave `LabConfig` en el registro para saltarse las comprobaciones. **Tú no lo necesitas**: VirtualBox 7 ya ofrece TPM 2.0 y Secure Boot.
+    - La guía asigna todo el disco a Windows. **Tú crea una partición de 50 GB** y deja el resto sin asignar.
+    - El aspecto del instalador y de la configuración inicial cambia según la versión de Windows 11, pero las decisiones son las mismas.
+
+**4. Instalación de Ubuntu 22.04 junto a Windows**
+
+1. Con la VM apagada, inserta la ISO de Ubuntu en la unidad óptica (*Configuración > Almacenamiento*). Al arrancar, si entra en Windows, reinicia y pulsa **Esc** al ver el logotipo de VirtualBox: en el menú del firmware elige *Boot Manager* y la unidad de CD/DVD.
+2. Elige **Try or Install Ubuntu**, idioma **Español** e **Instalar Ubuntu**. Teclado español, instalación normal.
+3. En *Tipo de instalación* el instalador detecta Windows y ofrece *Instalar Ubuntu junto a Windows Boot Manager*. Elige **Más opciones** para hacer tú el particionado.
+4. **No toques** las particiones de Windows ni la partición EFI. Selecciona el **espacio libre** del final del disco y pulsa **+** para crear:
+
+    | Partición | Tamaño | Utilizar como | Punto de montaje |
+    | --- | --- | --- | --- |
+    | Intercambio | 2048 MB | **Área de intercambio** | — |
+    | Sistema | Todo el espacio restante | **Sistema de ficheros ext4 transaccional** | `/` |
+
+5. Comprueba que *Dispositivo donde instalar el cargador de arranque* es `/dev/sda`. El instalador usará la **partición EFI que creó Windows** (no se formatea): ahí añadirá la carpeta `\EFI\ubuntu` junto a `\EFI\Microsoft` (punto 3.5.2).
+6. Revisa la tabla y **haz la captura** antes de pulsar **Instalar ahora**. Completa el asistente: zona horaria `Madrid`, nombre del equipo `ut3-dual-<apellido>` y un usuario con tu nombre.
+7. Al reiniciar, retira la ISO. Debe aparecer el **menú de GRUB** con *Ubuntu* y *Windows Boot Manager*: arranca los dos sistemas para comprobarlo.
+
+> 📖 **Guía:** [Instalar Ubuntu 22.04 LTS (Jammy Jellyfish) desde cero](https://somebooks.es/instalar-ubuntu-22-04-lts-jammy-jellyfish-desde-cero/), apartados *Primeros pasos de la instalación*, *Establecer la estructura del disco* y *Configurar las características locales*. La guía instala en un disco vacío: tú **no** pulses *Nueva tabla de particiones* (borraría Windows) y **no** crees el *Área reservada de la BIOS* ni otra partición EFI.
+
+!!! tip "Si Windows no aparece en el menú de GRUB"
+    En Ubuntu, comprueba que en `/etc/default/grub` está la línea `GRUB_DISABLE_OS_PROBER=false` (añádela si no está) y ejecuta `sudo update-grub`: en la salida debe aparecer *Found Windows Boot Manager*.
+
+**5. Comprobación del arranque dual.** Desde Ubuntu, captura y explica la salida de:
+
+| Comando | Qué debe demostrar |
+| --- | --- |
+| `lsblk -f` y `sudo fdisk -l /dev/sda` | Tabla **GPT** con las particiones de Windows (EFI, reservada, NTFS) y las de Ubuntu (swap, ext4) |
+| `ls /boot/efi/EFI` | Que en la ESP conviven las carpetas `Microsoft` y `ubuntu` |
+| `efibootmgr -v` | Las entradas de arranque del firmware UEFI (`ubuntu` y `Windows Boot Manager`) y su orden |
+| `mokutil --sb-state` | Que Secure Boot está activado y Ubuntu arranca igualmente (gracias al cargador firmado *shim*) |
+
+Toma una **instantánea** `Arranque dual OK`.
+
+**6. Simulación del fallo.** En un equipo real, GRUB suele perderse al reinstalar o actualizar Windows. Aquí lo provocamos borrando GRUB de la partición EFI. Arranca **Windows** y, en una terminal **como administrador**:
+
+```powershell
+mountvol S: /S               # monta la partición del sistema EFI como unidad S:
+dir S:\EFI                   # captura: Boot, Microsoft y ubuntu
+rmdir /S /Q S:\EFI\ubuntu    # borra GRUB (y shim) de la ESP
+mountvol S: /D               # desmonta la ESP
+```
+
+Reinicia: el equipo arranca **directamente en Windows**, sin menú de GRUB. Captura ese arranque. Ubuntu sigue intacto en su partición; solo se ha perdido el gestor de arranque (punto 3.5.2, *pérdida del gestor de arranque*).
+
+**7. Reparación de GRUB desde el *live CD***
+
+1. Arranca desde la ISO de Ubuntu (paso 4.1) y elige **Probar Ubuntu**. Abre una terminal.
+2. Identifica las particiones con `sudo lsblk -f`: la **raíz de Ubuntu** es la `ext4` y la **ESP** es la `vfat` pequeña (normalmente `/dev/sda1`). En los comandos siguientes, sustituye `sdaX` por la raíz y `sdaY` por la ESP.
+3. Monta el sistema instalado, entra en él con `chroot` y reinstala GRUB:
+
+    ```bash
+    sudo mount /dev/sdaX /mnt                 # raíz de Ubuntu
+    sudo mount /dev/sdaY /mnt/boot/efi        # partición del sistema EFI
+    for d in dev proc sys run; do sudo mount --rbind /$d /mnt/$d; done
+    sudo chroot /mnt                          # a partir de aquí trabajas "dentro" del Ubuntu instalado
+    grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=ubuntu
+    update-grub                               # debe encontrar Windows Boot Manager
+    exit
+    ```
+
+4. Apaga, retira la ISO y arranca: debe volver el **menú de GRUB** con los dos sistemas. Comprueba que arrancan ambos y repite `ls /boot/efi/EFI` y `efibootmgr -v` desde Ubuntu para demostrar que `ubuntu` ha vuelto.
+
+??? note "Alternativa: Boot-Repair"
+    Boot-Repair es una herramienta gráfica que automatiza la reparación. Desde el modo *live*: `sudo add-apt-repository ppa:yannubuntu/boot-repair`, `sudo apt install -y boot-repair`, ejecútala y pulsa **Reparación recomendada**. Puedes usarla para comparar, pero en el manual debe estar documentada la reparación manual del paso 7.
+
+> 📖 **Guías complementarias:** [Administrar particiones con el disco de instalación de Ubuntu, incluso en sistemas con Windows](https://somebooks.es/administrar-particiones-con-el-disco-de-instalacion-de-ubuntu-incluso-en-sistemas-con-windows/) (uso del modo *live* sobre un disco con Windows) y [Obtener el menú de GRUB en Ubuntu 24.04 LTS](https://somebooks.es/obtener-el-menu-de-grub-en-ubuntu-24-04-lts/) (configuración de GRUB; en 22.04 es igual).
+
+**Entrega:** un **manual con capturas de cada paso**, en un único **PDF** subido a Aules:
+
+- **Portada** con tu nombre, la fecha, las versiones de Windows y Ubuntu y la máquina virtual utilizada.
+- **Un apartado por fase** (preparación, creación de la VM, instalación de Windows, instalación de Ubuntu, comprobación, fallo y reparación), con **pasos numerados**, su captura y una breve explicación. Las capturas deben ser tuyas. No copies capturas ni textos de las guías.
+- Un **esquema del disco** final (particiones, tamaños, sistemas de archivos y qué sistema usa cada una).
+- Una **explicación con tus palabras** de por qué se perdió el arranque de Ubuntu y qué hace cada comando de la reparación.
+- Un apartado final de **incidencias** (descripción, prioridad, acciones realizadas y estado; punto 3.5.5). Si no surge ninguna, indícalo.
+
+!!! note "Qué se valora"
+    - Que el arranque dual funcione: GRUB muestra los dos sistemas y ambos arrancan.
+    - Que el particionado respete Windows y reutilice su partición EFI.
+    - Que el fallo y la reparación estén documentados con capturas de antes y después (`dir S:\EFI`, `ls /boot/efi/EFI`, `efibootmgr -v`).
+    - Que se entienda y explique qué se ha hecho, no solo que se peguen los comandos.
 
 **Actividad 3.4 — Snapshots y virtualización**
 {: .actividad-titulo}
