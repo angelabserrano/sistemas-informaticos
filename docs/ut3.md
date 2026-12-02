@@ -537,45 +537,86 @@ Las **suites ofimáticas** agrupan aplicaciones para las tareas más comunes en 
 **Actividad 3.2 — Instalación documentada de un SO**
 {: .actividad-titulo}
 
-**Actividad individual.** Instala **Ubuntu Desktop 24.04 LTS** en una máquina virtual de VirtualBox, con un **particionado manual** que tú mismo/a definas, y elabora un **manual de instalación con capturas de pantalla de cada paso realizado**, de forma que otra persona pueda repetir la instalación siguiéndolo.
+**Actividad individual.** Instala **Ubuntu Desktop 22.04 LTS** en una máquina virtual de VirtualBox, con un **particionado manual** que tú mismo/a definas, y elabora un **manual de instalación con capturas de pantalla de cada paso realizado**, de forma que otra persona pueda repetir la instalación siguiéndolo.
 
-!!! tip "Guías de apoyo paso a paso (SomeBooks.es)"
-    Si es la primera vez que creas una máquina virtual o que particionas un disco, apóyate en estas guías de [SomeBooks.es](https://somebooks.es/), con capturas de cada pantalla:
+!!! info "¿Por qué Ubuntu 22.04 y no 24.04?"
+    Ubuntu 24.04 da problemas gráficos en VirtualBox (pantalla negra al arrancar o al iniciar sesión). La 22.04 funciona sin problemas en VirtualBox y su instalador clásico permite particionar el disco a mano de forma sencilla con la opción **Más opciones**. Es una versión LTS con soporte estándar hasta abril de 2027, más que suficiente para una máquina de prácticas.
 
-    - [Crear una máquina virtual paso a paso con VirtualBox](https://somebooks.es/crear-una-maquina-virtual-paso-paso-virtualbox/). Usa una versión antigua de VirtualBox, pero los pasos del asistente son los mismos.
-    - [Instalar Ubuntu 24.04 LTS (Noble Numbat) desde cero](https://somebooks.es/instalar-ubuntu-24-04-lts-noble-numbat-desde-cero/): el instalador completo, pantalla a pantalla.
-    - [Configuración manual del disco durante la instalación de Ubuntu 24.04 LTS](https://somebooks.es/configuracion-manual-del-disco-durante-la-instalacion-de-ubuntu-24-04-lts-noble-numbat/): el particionado manual, con las mismas particiones que pide esta actividad (cambian solo los tamaños).
-    - [Instalar VirtualBox Guest Additions sobre Ubuntu o Windows](https://somebooks.es/instalar-virtualbox-guest-additions-sobre-ubuntu-o-windows/). Está hecha con Ubuntu 16.04: en 24.04, antes de lanzar el instalador, ejecuta `sudo apt install -y build-essential bzip2`.
-
-    Las guías te enseñan **cómo** hacerlo; los **valores** (nombre, RAM, tamaños de las particiones...) son siempre los de este enunciado.
+En cada fase tienes enlazada una guía de [SomeBooks.es](https://somebooks.es/) con capturas de cada pantalla. Las guías te enseñan **cómo** hacerlo; los **valores** (nombre, RAM, firmware, tamaños de las particiones...) son siempre los de este enunciado. Donde la guía y el enunciado no coinciden, se indica en un aviso.
 
 **1. Preparación (antes de crear la máquina virtual)**
 
-- Descarga la ISO desde la web oficial de Ubuntu y **comprueba su suma SHA-256** frente a la publicada en la web (punto 3.5.3): en Windows, con `Get-FileHash archivo.iso` en PowerShell; en Linux, con `sha256sum archivo.iso`.
-- Comprueba que los recursos que vas a asignar a la VM cumplen los requisitos mínimos de Ubuntu 24.04 (procesador de doble núcleo, 4 GB de RAM y 25 GB de disco).
+- Descarga la ISO de escritorio (`ubuntu-22.04.5-desktop-amd64.iso`, o la versión 22.04.x más reciente) desde [releases.ubuntu.com/jammy](https://releases.ubuntu.com/jammy/). La página de descarga principal de Ubuntu ya solo ofrece las versiones más nuevas.
+- **Comprueba su suma SHA-256** frente a la del archivo `SHA256SUMS` publicado en esa misma página (punto 3.5.3): en Windows, con `Get-FileHash archivo.iso` en PowerShell; en Linux, con `sha256sum archivo.iso`.
+- Comprueba que los recursos que vas a asignar a la VM cumplen los requisitos mínimos de Ubuntu 22.04 (procesador de doble núcleo, 4 GB de RAM y 25 GB de disco).
 
-**2. Creación de la máquina virtual.** Si el asistente de VirtualBox ofrece la **instalación desatendida** (*Unattended Installation*), desactívala: la instalación debe hacerse a mano, paso a paso.
+> 📖 **Guía:** [Instalar Ubuntu 22.04 LTS (Jammy Jellyfish) desde cero](https://somebooks.es/instalar-ubuntu-22-04-lts-jammy-jellyfish-desde-cero/), apartado *Antes de instalar*. Sáltate la parte de grabar la ISO en un USB: en VirtualBox se usa directamente el archivo ISO.
+
+**2. Creación de la máquina virtual.** Si el asistente de VirtualBox ofrece la **instalación desatendida** (*Unattended Installation*, casilla *Skip Unattended Installation*), desactívala: la instalación debe hacerse a mano, paso a paso.
 
 | Parámetro | Valor |
 | --- | --- |
 | Nombre | `UT3-Ubuntu-<apellido>` |
+| Tipo / versión | Linux / Ubuntu (64-bit) |
 | Procesador / RAM | 2 núcleos / 4 GB |
 | Disco | VDI, reservado dinámicamente, 25 GB |
-| Firmware | BIOS: comprueba que *Habilitar EFI* (Configuración > Sistema > Placa base) está **desmarcado** |
+| Firmware | **UEFI**: marca *Habilitar EFI* (Configuración > Sistema > Placa base) |
 | Pantalla | Controladora gráfica **VBoxSVGA**, aceleración 3D **desmarcada**, memoria de vídeo 128 MB |
 | Red | Adaptador 1 en **NAT** |
+| Almacenamiento | La ISO de Ubuntu 22.04 en la unidad óptica |
 
-???+ warning "Problema conocido: pantalla negra al arrancar Ubuntu 24.04 en VirtualBox"
-    **Síntoma:** al arrancar el sistema instalado, la pantalla se queda en los mensajes de arranque (`Starting gdm.service` / `Started gdm.service`) y nunca aparece la pantalla de inicio de sesión, o aparece pero, tras iniciar sesión, se queda en negro.
+> 📖 **Guías:** [Crear una máquina virtual paso a paso con VirtualBox](https://somebooks.es/crear-una-maquina-virtual-paso-paso-virtualbox/) (SomeBooks) y el [apéndice «Crear una máquina virtual desde cero»](guia-virtualbox.md#apendice-crear-una-maquina-virtual-desde-cero) de nuestra guía de VirtualBox.
 
-    **Causa:** hay dos problemas distintos.
+!!! warning "Diferencias con la guía"
+    La guía de SomeBooks usa una versión antigua de VirtualBox: el asistente actual agrupa los pasos de otra manera, pero los conceptos (nombre, RAM, disco VDI reservado dinámicamente) son los mismos. La guía **no** activa EFI ni cambia la pantalla: hazlo tú después de crear la VM, en *Configuración*, con la máquina **apagada**.
 
-    1. **La controladora gráfica VMSVGA** usa el driver del kernel `vmwgfx`, que está hecho para VMware y **no soporta VirtualBox**. En los registros del sistema aparece el error `vmwgfx seems to be running on an unsupported hypervisor`. Por eso no llega a verse la pantalla de inicio de sesión.
-    2. **Sin los paquetes de integración de VirtualBox**, la sesión gráfica se cierra pocos segundos después de iniciar sesión.
+**¿Por qué UEFI?** Con firmware UEFI el instalador crea una tabla de particiones **GPT**, que es la que pide esta actividad (punto 3.5.2). Con BIOS, el instalador de Ubuntu 22.04 crea una tabla **MBR** (*msdos*), con particiones primarias y lógicas.
 
-    **Solución:**
+**3. Instalación con particionado manual**
 
-    1. Con la máquina **apagada**, en *Configuración > Pantalla*: controladora gráfica **VBoxSVGA**, aceleración 3D **desmarcada** y 128 MB de memoria de vídeo.
+1. Arranca la VM desde la ISO y elige **Try or Install Ubuntu**. En la pantalla de bienvenida selecciona **Español** y pulsa **Instalar Ubuntu**.
+2. Teclado **Español**. En *Actualizaciones y otro software* deja la **instalación normal** y marca *Descargar actualizaciones al instalar Ubuntu*.
+3. En *Tipo de instalación* elige **Más opciones** (no *Borrar disco e instalar Ubuntu*).
+4. Selecciona el disco (`/dev/sda`) y pulsa **Nueva tabla de particiones...**. Confirma con **Continuar**: aparecerá un único bloque de *espacio libre*.
+5. Selecciona el espacio libre y pulsa **+** para crear, en este orden, las cuatro particiones siguientes. En todas, *Ubicación*: **Al principio de este espacio**.
+
+    | Partición | Tamaño | Utilizar como | Punto de montaje |
+    | --- | --- | --- | --- |
+    | Sistema EFI (ESP) | 512 MB | **Partición del sistema EFI** | — (se monta sola en `/boot/efi`) |
+    | Intercambio | 4096 MB (igual que la RAM; punto 3.5.1) | **Área de intercambio** | — (no lleva) |
+    | Sistema | 18432 MB (18 GB) | **Sistema de ficheros ext4 transaccional** | `/` |
+    | Datos de usuario | Todo el espacio restante (valor por defecto) | **Sistema de ficheros ext4 transaccional** | `/home` |
+
+6. Comprueba que *Dispositivo donde instalar el cargador de arranque* es `/dev/sda`.
+7. Revisa la tabla final y **haz la captura** antes de pulsar **Instalar ahora**: hasta ese momento ningún cambio se escribe en el disco y puedes corregir lo que haga falta. Confirma la ventana resumen con **Continuar**.
+8. Completa el resto del asistente: zona horaria `Madrid` (`Europe/Madrid`), tu nombre, nombre del equipo `ut3-<apellido>` y un usuario con tu nombre (será administrador con `sudo`).
+9. Al terminar, pulsa **Reiniciar ahora**. Si te pide retirar el medio de instalación, pulsa **Intro** (VirtualBox suele expulsar la ISO solo; si no, quítala en *Dispositivos > Unidades ópticas*).
+
+> 📖 **Guía:** [Instalar Ubuntu 22.04 LTS (Jammy Jellyfish) desde cero](https://somebooks.es/instalar-ubuntu-22-04-lts-jammy-jellyfish-desde-cero/), apartados *Primeros pasos de la instalación*, *Establecer la estructura del disco* y *Configurar las características locales*.
+
+!!! warning "Diferencias con la guía en el particionado"
+    La máquina de la guía arranca con **BIOS** y por eso el disco usa una tabla **MBR**: allí aparecen el *Área reservada de la BIOS de arranque* y la elección entre partición **primaria** o **lógica**. En tu VM, con **UEFI** y tabla **GPT**:
+
+    - **No** crees el *Área reservada de la BIOS de arranque*: solo hace falta en discos GPT que arrancan con BIOS.
+    - **No** te preguntará si la partición es primaria o lógica: en GPT todas las particiones son iguales (punto 3.5.1).
+    - La partición EFI hazla de **512 MB** (la guía usa el mínimo de 100 MB).
+    - Los tamaños de la swap, `/` y `/home` son los de la tabla de arriba, no los de la guía.
+
+    Si el instalador te avisa de que **falta una partición del sistema EFI**, revisa que *Habilitar EFI* está marcado en la VM: si no lo está, apágala, márcalo y vuelve a empezar la instalación.
+
+**4. Tareas posteriores a la instalación**
+
+1. Actualiza el sistema: `sudo apt update && sudo apt upgrade -y`.
+2. Instala las **Guest Additions**: primero `sudo apt install -y build-essential bzip2`; después, *Dispositivos > Insertar imagen de CD de las Guest Additions*, abre el CD y pulsa *Ejecutar software* (o, en una terminal, `sudo sh /media/$USER/VBox_GAs_*/VBoxLinuxAdditions.run`). Reinicia y comprueba que la pantalla se ajusta al tamaño de la ventana.
+3. Instala una aplicación desde el gestor de paquetes (por ejemplo, `sudo apt install htop`) y comprueba que funciona.
+4. Toma una **instantánea** llamada `Instalación limpia` (la reutilizarás en la Actividad 3.4).
+
+> 📖 **Guías:** [Instalar VirtualBox Guest Additions sobre Ubuntu o Windows](https://somebooks.es/instalar-virtualbox-guest-additions-sobre-ubuntu-o-windows/) (está hecha con Ubuntu 16.04, pero el procedimiento es el mismo) y el apartado [Instantáneas (snapshots)](guia-virtualbox.md#4-instantaneas-snapshots) de nuestra guía de VirtualBox.
+
+???- warning "Si la pantalla se queda en negro o la sesión gráfica se cierra"
+    Con la configuración de pantalla indicada no debería ocurrir, pero si te pasa:
+
+    1. Con la máquina **apagada**, en *Configuración > Pantalla*, comprueba: controladora gráfica **VBoxSVGA**, aceleración 3D **desmarcada** y 128 MB de memoria de vídeo.
     2. Arranca la máquina. Si no ves el escritorio, abre una consola de texto con **Ctrl Derecho + F3** (Ctrl Derecho es la tecla Anfitrión de VirtualBox), inicia sesión con tu usuario y ejecuta:
 
         ```bash
@@ -584,44 +625,16 @@ Las **suites ofimáticas** agrupan aplicaciones para las tareas más comunes en 
         sudo reboot
         ```
 
-    Para volver a la pantalla gráfica desde la consola de texto, usa **Ctrl Derecho + F1** (o **F2**).
+    Para volver a la pantalla gráfica desde la consola de texto, usa **Ctrl Derecho + F1** (o **F2**). Para diagnosticar más, desde la consola de texto: `journalctl -b -p err --no-pager` (errores del arranque) y `lspci -k | grep -A3 VGA` (driver de vídeo en uso: con VBoxSVGA debe ser `vboxvideo`, **no** `vmwgfx`).
 
-    **Si sigue fallando**, consulta los registros desde la consola de texto:
-
-    ```bash
-    journalctl -b -p err --no-pager    # errores del arranque actual
-    journalctl -b -u gdm --no-pager    # gestor de inicio de sesión (GDM)
-    lspci -k | grep -A3 VGA            # driver de vídeo en uso
-    ```
-
-    Con VBoxSVGA, el driver en uso debe ser `vboxvideo`, **no** `vmwgfx`.
-
-    Si te ocurre, documéntalo en el apartado de **incidencias** de tu manual: es un buen ejemplo de incidencia real (descripción, prioridad, acciones realizadas y estado).
-
-**3. Instalación con particionado manual.** En la pantalla *¿Cómo quieres instalar Ubuntu?* elige **Instalación manual**, pulsa **Nueva tabla de particiones** (GPT) y selecciona el disco como **dispositivo para el cargador de arranque**: el instalador creará por su cuenta una pequeña partición de 1 MB para el arranque, que debes dejar como está. Después crea, en este orden, las tres particiones siguientes:
-
-| Partición | Tamaño | Utilizada como | Punto de montaje |
-| --- | --- | --- | --- |
-| Intercambio | 4096 MB (4 GB, igual que la RAM; punto 3.5.1) | Swap | — (no lleva) |
-| Sistema | 18432 MB (18 GB) | Ext4 | `/` |
-| Datos de usuario | Todo el espacio restante (valor por defecto) | Ext4 | `/home` |
-
-Antes de pulsar **Siguiente**, revisa la tabla final y haz la captura: hasta que no continúas con la instalación, ningún cambio se escribe en el disco y puedes corregir lo que haga falta.
-
-Durante el resto del asistente configura: idioma español (España), teclado español, zona horaria `Europe/Madrid`, nombre del equipo `ut3-<apellido>` y un usuario con tu nombre (será administrador con `sudo`).
-
-**4. Tareas posteriores a la instalación**
-
-1. Actualiza el sistema: `sudo apt update && sudo apt upgrade -y`.
-2. Instala las **Guest Additions** (primero `sudo apt install -y build-essential bzip2`; después, Dispositivos > Insertar imagen de CD de las Guest Additions) y comprueba que la pantalla se ajusta al tamaño de la ventana.
-3. Instala una aplicación desde el gestor de paquetes (por ejemplo, `sudo apt install htop`) y comprueba que funciona.
-4. Toma una **instantánea** llamada `Instalación limpia` (la reutilizarás en la Actividad 3.4).
+    Si te ocurre, documéntalo en el apartado de **incidencias** de tu manual.
 
 **5. Verificación.** Incluye en el informe una captura de la salida de cada uno de estos comandos, con una frase que explique qué demuestra:
 
 | Comando | Qué debe demostrar |
 | --- | --- |
-| `lsblk -f` | Que las particiones existen con el tamaño, sistema de archivos y punto de montaje planificados |
+| `lsblk -f` | Que las particiones existen con el tamaño, sistema de archivos y punto de montaje planificados (incluida la ESP en `/boot/efi`) |
+| `sudo fdisk -l /dev/sda` | Que la tabla de particiones es **GPT** (`Disklabel type: gpt`) y el tipo de cada partición |
 | `swapon --show` y `free -h` | Que la swap está activa y la RAM asignada es la correcta |
 | `hostnamectl` | El nombre del equipo y la versión del sistema instalada |
 | `ip a` y `ping -c 3 www.google.es` | Que la VM tiene IP y salida a Internet |
@@ -630,7 +643,7 @@ Durante el resto del asistente configura: idioma español (España), teclado esp
 
 - **Portada** con tu nombre, la fecha, la versión de Ubuntu instalada y la máquina virtual utilizada.
 - **Un apartado por cada fase** de la actividad (preparación, creación de la VM, instalación, tareas posteriores y verificación), con los **pasos numerados** en el orden en que los has hecho.
-- **Cada paso lleva su captura de pantalla** y una breve explicación de qué se hace y por qué se elige esa opción. Las capturas deben ser tuyas: se tiene que ver el nombre de tu VM, tu equipo o tu usuario.
+- **Cada paso lleva su captura de pantalla** y una breve explicación de qué se hace y por qué se elige esa opción. Las capturas deben ser tuyas: se tiene que ver el nombre de tu VM, tu equipo o tu usuario. **No copies capturas ni textos de las guías de SomeBooks.**
 - Las capturas de verificación del paso 5, con la frase que explica qué demuestra cada una.
 - Un apartado final de **incidencias** en forma de tabla con su descripción, prioridad, acciones realizadas y estado (punto 3.5.5). Si no surge ninguna, indícalo expresamente.
 
@@ -638,7 +651,7 @@ Durante el resto del asistente configura: idioma español (España), teclado esp
     Captura cada pantalla en el momento en que la ves, no al final: hay pasos del instalador (como el particionado) que no se pueden volver a ver sin reinstalar. En VirtualBox puedes usar **Ver > Tomar captura de pantalla** (tecla Anfitrión + E).
 
 !!! note "Qué se valora"
-    - Que el resultado coincida con lo pedido: tabla GPT, esquema de particiones, nombre del equipo y usuario.
+    - Que el resultado coincida con lo pedido: firmware UEFI, tabla GPT, esquema de particiones, nombre del equipo y usuario.
     - Que las verificaciones estén presentes **y explicadas**, no solo pegadas.
     - Que el manual esté completo (ningún paso sin su captura), ordenado y sea reproducible por otra persona (punto 3.5.5).
     - Que las incidencias se documenten con descripción, prioridad, acciones realizadas y estado.
