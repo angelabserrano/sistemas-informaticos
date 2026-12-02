@@ -560,7 +560,7 @@ En cada fase tienes enlazada una guía de [SomeBooks.es](https://somebooks.es/) 
 | Tipo / versión | Linux / Ubuntu (64-bit) |
 | Procesador / RAM | 2 núcleos / 4 GB |
 | Disco | VDI, reservado dinámicamente, 25 GB |
-| Firmware | **UEFI**: marca *Habilitar EFI* (Configuración > Sistema > Placa base) |
+| Firmware | **BIOS**: comprueba que *Habilitar EFI* (Configuración > Sistema > Placa base) está **desmarcado** |
 | Pantalla | Controladora gráfica **VBoxSVGA**, aceleración 3D **desmarcada**, memoria de vídeo 128 MB |
 | Red | Adaptador 1 en **NAT** |
 | Almacenamiento | La ISO de Ubuntu 22.04 en la unidad óptica |
@@ -568,9 +568,9 @@ En cada fase tienes enlazada una guía de [SomeBooks.es](https://somebooks.es/) 
 > 📖 **Guías:** [Crear una máquina virtual paso a paso con VirtualBox](https://somebooks.es/crear-una-maquina-virtual-paso-paso-virtualbox/) (SomeBooks) y el [apéndice «Crear una máquina virtual desde cero»](guia-virtualbox.md#apendice-crear-una-maquina-virtual-desde-cero) de nuestra guía de VirtualBox.
 
 !!! warning "Diferencias con la guía"
-    La guía de SomeBooks usa una versión antigua de VirtualBox: el asistente actual agrupa los pasos de otra manera, pero los conceptos (nombre, RAM, disco VDI reservado dinámicamente) son los mismos. La guía **no** activa EFI ni cambia la pantalla: hazlo tú después de crear la VM, en *Configuración*, con la máquina **apagada**.
+    La guía de SomeBooks usa una versión antigua de VirtualBox: el asistente actual agrupa los pasos de otra manera, pero los conceptos (nombre, RAM, disco VDI reservado dinámicamente) son los mismos. La guía **no** cambia la configuración de pantalla: hazlo tú después de crear la VM, en *Configuración*, con la máquina **apagada**, y comprueba allí también que *Habilitar EFI* está desmarcado.
 
-**¿Por qué UEFI?** Con firmware UEFI el instalador crea una tabla de particiones **GPT**, que es la que pide esta actividad (punto 3.5.2). Con BIOS, el instalador de Ubuntu 22.04 crea una tabla **MBR** (*msdos*), con particiones primarias y lógicas.
+**BIOS con disco GPT.** Aunque la VM arranca con BIOS, el instalador de Ubuntu 22.04 crea una tabla de particiones **GPT** (punto 3.5.2). Para que GRUB pueda arrancar un disco GPT desde BIOS necesita una pequeña partición de 1 MB, el *Área reservada de la BIOS de arranque* (*BIOS boot partition*, tipo `biosgrub`), donde guarda la parte de su código que en un disco MBR iría justo detrás del sector de arranque.
 
 **3. Instalación con particionado manual**
 
@@ -578,11 +578,11 @@ En cada fase tienes enlazada una guía de [SomeBooks.es](https://somebooks.es/) 
 2. Teclado **Español**. En *Actualizaciones y otro software* deja la **instalación normal** y marca *Descargar actualizaciones al instalar Ubuntu*.
 3. En *Tipo de instalación* elige **Más opciones** (no *Borrar disco e instalar Ubuntu*).
 4. Selecciona el disco (`/dev/sda`) y pulsa **Nueva tabla de particiones...**. Confirma con **Continuar**: aparecerá un único bloque de *espacio libre*.
-5. Selecciona el espacio libre y pulsa **+** para crear, en este orden, las cuatro particiones siguientes. En todas, *Ubicación*: **Al principio de este espacio**.
+5. Selecciona el espacio libre y pulsa **+** para crear, en este orden, las cuatro particiones siguientes. En todas, *Tipo*: **Primaria** y *Ubicación*: **Al principio de este espacio**.
 
     | Partición | Tamaño | Utilizar como | Punto de montaje |
     | --- | --- | --- | --- |
-    | Sistema EFI (ESP) | 512 MB | **Partición del sistema EFI** | — (se monta sola en `/boot/efi`) |
+    | Arranque BIOS | 1 MB | **Área reservada de la BIOS de arranque** | — (no lleva) |
     | Intercambio | 4096 MB (igual que la RAM; punto 3.5.1) | **Área de intercambio** | — (no lleva) |
     | Sistema | 18432 MB (18 GB) | **Sistema de ficheros ext4 transaccional** | `/` |
     | Datos de usuario | Todo el espacio restante (valor por defecto) | **Sistema de ficheros ext4 transaccional** | `/home` |
@@ -595,14 +595,12 @@ En cada fase tienes enlazada una guía de [SomeBooks.es](https://somebooks.es/) 
 > 📖 **Guía:** [Instalar Ubuntu 22.04 LTS (Jammy Jellyfish) desde cero](https://somebooks.es/instalar-ubuntu-22-04-lts-jammy-jellyfish-desde-cero/), apartados *Primeros pasos de la instalación*, *Establecer la estructura del disco* y *Configurar las características locales*.
 
 !!! warning "Diferencias con la guía en el particionado"
-    La máquina de la guía arranca con **BIOS** y por eso el disco usa una tabla **MBR**: allí aparecen el *Área reservada de la BIOS de arranque* y la elección entre partición **primaria** o **lógica**. En tu VM, con **UEFI** y tabla **GPT**:
+    La guía usa la misma configuración que tu VM (**BIOS** y disco **GPT**), así que puedes seguirla casi pantalla a pantalla. Solo cambia esto:
 
-    - **No** crees el *Área reservada de la BIOS de arranque*: solo hace falta en discos GPT que arrancan con BIOS.
-    - **No** te preguntará si la partición es primaria o lógica: en GPT todas las particiones son iguales (punto 3.5.1).
-    - La partición EFI hazla de **512 MB** (la guía usa el mínimo de 100 MB).
+    - **No** crees la *Partición del sistema «EFI»* que crea la guía: con BIOS no se utiliza. Tu disco lleva cuatro particiones, no cinco.
+    - El instalador pregunta si cada partición es **primaria** o **lógica**, pero en un disco GPT esa distinción no existe (punto 3.5.1) y la opción no tiene efecto. Deja siempre **Primaria**; la guía elige *Lógica* para `/` y `/home`, pero el resultado es el mismo.
     - Los tamaños de la swap, `/` y `/home` son los de la tabla de arriba, no los de la guía.
-
-    Si el instalador te avisa de que **falta una partición del sistema EFI**, revisa que *Habilitar EFI* está marcado en la VM: si no lo está, apágala, márcalo y vuelve a empezar la instalación.
+    - Delante de la primera partición verás un hueco de *espacio libre* de 1 MB: es normal, el instalador lo deja para alinear las particiones.
 
 **4. Tareas posteriores a la instalación**
 
@@ -633,8 +631,8 @@ En cada fase tienes enlazada una guía de [SomeBooks.es](https://somebooks.es/) 
 
 | Comando | Qué debe demostrar |
 | --- | --- |
-| `lsblk -f` | Que las particiones existen con el tamaño, sistema de archivos y punto de montaje planificados (incluida la ESP en `/boot/efi`) |
-| `sudo fdisk -l /dev/sda` | Que la tabla de particiones es **GPT** (`Disklabel type: gpt`) y el tipo de cada partición |
+| `lsblk -f` | Que las particiones existen con el tamaño, sistema de archivos y punto de montaje planificados |
+| `sudo fdisk -l /dev/sda` | Que la tabla de particiones es **GPT** (`Disklabel type: gpt`) y el tipo de cada partición (la primera, *BIOS boot*) |
 | `swapon --show` y `free -h` | Que la swap está activa y la RAM asignada es la correcta |
 | `hostnamectl` | El nombre del equipo y la versión del sistema instalada |
 | `ip a` y `ping -c 3 www.google.es` | Que la VM tiene IP y salida a Internet |
@@ -651,7 +649,7 @@ En cada fase tienes enlazada una guía de [SomeBooks.es](https://somebooks.es/) 
     Captura cada pantalla en el momento en que la ves, no al final: hay pasos del instalador (como el particionado) que no se pueden volver a ver sin reinstalar. En VirtualBox puedes usar **Ver > Tomar captura de pantalla** (tecla Anfitrión + E).
 
 !!! note "Qué se valora"
-    - Que el resultado coincida con lo pedido: firmware UEFI, tabla GPT, esquema de particiones, nombre del equipo y usuario.
+    - Que el resultado coincida con lo pedido: firmware BIOS, tabla GPT con partición de arranque BIOS, esquema de particiones, nombre del equipo y usuario.
     - Que las verificaciones estén presentes **y explicadas**, no solo pegadas.
     - Que el manual esté completo (ningún paso sin su captura), ordenado y sea reproducible por otra persona (punto 3.5.5).
     - Que las incidencias se documenten con descripción, prioridad, acciones realizadas y estado.
