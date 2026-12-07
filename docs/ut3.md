@@ -677,7 +677,7 @@ En cada fase tienes enlazada una guía de [SomeBooks.es](https://somebooks.es/) 
 
 1. Arranca desde la ISO de Windows (pulsa una tecla cuando aparezca *Press any key to boot from CD or DVD*). Idioma español, teclado español.
 2. Cuando pida la clave de producto, pulsa **No tengo clave de producto** y elige la edición **Windows 11 Pro**. Acepta la licencia y, si el instalador pregunta el tipo de instalación, elige **Personalizada** (instalar solo Windows).
-3. En la pantalla de discos, selecciona el *espacio sin asignar* del disco 0, pulsa **Nuevo** e indica **51200 MB** (50 GB). Windows creará además sus particiones de sistema (la **partición del sistema EFI**, la reservada de Microsoft y, según la versión, una de recuperación).
+3. En la pantalla de discos, selecciona el *espacio sin asignar* del disco 0, pulsa **Crear partición** e indica **51200 MB** (50 GB). Windows creará además sus particiones de sistema (la **partición del sistema EFI**, la reservada de Microsoft y, según la versión, una de recuperación).
 4. Instala Windows en la partición principal y **deja sin asignar el resto del disco** (unos 30 GB): ahí irá Ubuntu.
 5. Crea una cuenta **local** con tu nombre: cuando te pida una cuenta Microsoft, entra en *Opciones de inicio de sesión* y elige **Unirse a un dominio en su lugar**.
 6. Ya en Windows, abre una terminal **como administrador** y ejecuta:
