@@ -707,7 +707,7 @@ En cada fase tienes enlazada una guía de [SomeBooks.es](https://somebooks.es/) 
 
     | Partición | Tamaño | Utilizar como | Punto de montaje |
     | --- | --- | --- | --- |
-    | Intercambio | 2048 MB | **Área de intercambio** | — |
+    | Intercambio | 4096 MB (4 GB, igual que la RAM; punto 3.5.1) | **Área de intercambio** | — |
     | Sistema | Todo el espacio restante | **Sistema de ficheros ext4 transaccional** | `/` |
 
 5. Comprueba que *Dispositivo donde instalar el cargador de arranque* es `/dev/sda`. El instalador usará la **partición EFI que creó Windows** (no se formatea): ahí añadirá la carpeta `\EFI\ubuntu` junto a `\EFI\Microsoft` (punto 3.5.2).
@@ -781,4 +781,4 @@ Reinicia: el equipo arranca **directamente en Windows**, sin menú de GRUB. Capt
 **Actividad 3.4 — Snapshots y virtualización**
 {: .actividad-titulo}
 
-Crea una máquina virtual, instala una aplicación y toma una instantánea (snapshot). Desinstala después la aplicación y restaura la instantánea, explicando en qué escenarios reales de un departamento de informática resulta útil esta técnica.
+Parte de la máquina virtual `UT3-Ubuntu-<apellido>` de la Actividad 3.2 y de su instantánea `Instalación limpia`. Instala una aplicación y toma una nueva instantánea (snapshot). Desinstala después la aplicación y restaura esa nueva instantánea, explicando en qué escenarios reales de un departamento de informática resulta útil esta técnica.
