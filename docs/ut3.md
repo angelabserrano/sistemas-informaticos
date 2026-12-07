@@ -657,7 +657,7 @@ En cada fase tienes enlazada una guía de [SomeBooks.es](https://somebooks.es/) 
 
 - Descarga la ISO de evaluación de **Windows 11 Enterprise** (90 días, gratuita) desde el [Centro de evaluación de Microsoft](https://www.microsoft.com/es-es/evalcenter/evaluate-windows-11-enterprise).
 - Descarga la ISO de **Ubuntu Desktop 22.04** (`ubuntu-22.04.5-desktop-amd64.iso`, o la 22.04.x más reciente) desde [releases.ubuntu.com/jammy](https://releases.ubuntu.com/jammy/) y comprueba su suma SHA-256 con el archivo `SHA256SUMS` de esa página (punto 3.5.3).
-- Comprueba que tu equipo tiene recursos para la VM: 4 GB de RAM libres y **al menos 60 GB libres en disco**. El disco virtual se define de 80 GB, pero es *dinámico*: el archivo `.vdi` empieza ocupando muy poco y crece a medida que los sistemas escriben datos. Con Windows, Ubuntu y las instantáneas suele quedarse en unos 40-50 GB, y a eso hay que sumar unos 11 GB de las dos ISO. Si el disco del anfitrión se llena con la VM encendida, VirtualBox la pausa y el disco virtual puede dañarse.
+- Comprueba que tu equipo tiene recursos para la VM: **4 GB de RAM** libres y **80 GB libres en disco**, el mismo tamaño que tendrá el disco virtual.
 
 **2. Creación de la máquina virtual.** Desactiva la **instalación desatendida** si el asistente la ofrece. Al elegir *Windows 11 (64-bit)* como tipo, VirtualBox 7 activa por su cuenta **EFI**, **Secure Boot** y un **TPM 2.0** virtual, que son requisitos de Windows 11: no los cambies.
 
