@@ -655,7 +655,7 @@ En cada fase tienes enlazada una guía de [SomeBooks.es](https://somebooks.es/) 
 
 **1. Preparación**
 
-- Descarga la ISO de evaluación de **Windows 11 Enterprise** (90 días, gratuita) desde el [Centro de evaluación de Microsoft](https://www.microsoft.com/es-es/evalcenter/evaluate-windows-11-enterprise).
+- Descarga la ISO de **Windows 11** del recurso compartido **Assignatura**. Instalarás la edición **Pro** sin clave de producto: Windows funciona sin activar, solo con una marca de agua y sin poder personalizar el fondo, lo que no afecta a la práctica.
 - Descarga la ISO de **Ubuntu Desktop 22.04** (`ubuntu-22.04.5-desktop-amd64.iso`, o la 22.04.x más reciente) desde [releases.ubuntu.com/jammy](https://releases.ubuntu.com/jammy/) y comprueba su suma SHA-256 con el archivo `SHA256SUMS` de esa página (punto 3.5.3).
 - Comprueba que tu equipo tiene recursos para la VM: **4 GB de RAM** libres y **80 GB libres en disco**, el mismo tamaño que tendrá el disco virtual.
 
@@ -676,10 +676,10 @@ En cada fase tienes enlazada una guía de [SomeBooks.es](https://somebooks.es/) 
 **3. Instalación de Windows 11 (dejando espacio libre para Ubuntu)**
 
 1. Arranca desde la ISO de Windows (pulsa una tecla cuando aparezca *Press any key to boot from CD or DVD*). Idioma español, teclado español.
-2. Elige la instalación **Personalizada** (instalar solo Windows).
-3. En la pantalla de discos, selecciona el *espacio sin asignar* del disco 0, pulsa **Nuevo** e indica **51200 MB** (50 GB). Windows creará además sus particiones de sistema (la **partición del sistema EFI**, la reservada de Microsoft y, según la versión, una de recuperación).
+2. Cuando pida la clave de producto, pulsa **No tengo clave de producto** y elige la edición **Windows 11 Pro**. Acepta la licencia y, si el instalador pregunta el tipo de instalación, elige **Personalizada** (instalar solo Windows).
+3. En la pantalla de discos, selecciona el *espacio sin asignar* del disco 0, pulsa **Crear partición** e indica **51200 MB** (50 GB). Windows creará además sus particiones de sistema (la **partición del sistema EFI**, la reservada de Microsoft y, según la versión, una de recuperación).
 4. Instala Windows en la partición principal y **deja sin asignar el resto del disco** (unos 30 GB): ahí irá Ubuntu.
-5. Crea una cuenta **local** con tu nombre (en la edición Enterprise, con la opción *Unirse a un dominio en su lugar*).
+5. Crea una cuenta **local** con tu nombre: cuando te pida una cuenta Microsoft, entra en *Opciones de inicio de sesión* y elige **Unirse a un dominio en su lugar**.
 6. Ya en Windows, abre una terminal **como administrador** y ejecuta:
 
     ```powershell
