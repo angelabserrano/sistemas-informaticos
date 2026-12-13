@@ -261,7 +261,7 @@ Antes de instalar un sistema operativo conviene planificar el proceso:
 ???+ tip "Medios de arranque con varios sistemas"
     Herramientas como **Rufus** o **balenaEtcher** graban una única imagen ISO en un USB. Para llevar varias ISO de instalación distintas en el mismo pendrive (varias distribuciones Linux, herramientas de recuperación...) sin tener que reformatearlo cada vez, se usan herramientas de "USB multiboot" como **Ventoy**: se instala una sola vez en el USB y, a partir de ahí, basta con copiar o borrar archivos ISO con el explorador de archivos para añadir o quitar sistemas arrancables.
 
-**Planificación del particionado:** una **partición** es una división lógica del disco que el sistema trata como si fuera una unidad independiente, de modo que borrar o formatear una no afecta al contenido de las demás (los tipos de partición y las herramientas para crearlas se estudian en la UT4, apartado 4.2). Como regla general, conviene reservar:
+**Planificación del particionado:** una **partición** es una división lógica del disco que el sistema trata como si fuera una unidad independiente, de modo que borrar o formatear una no afecta al contenido de las demás (los tipos de partición y las herramientas para crearlas se estudian en la [UT4, apartado 4.2](ut4.md#42-administracion-de-discos-particiones-y-volumenes)). Como regla general, conviene reservar:
 
 - **Una partición por cada sistema operativo** instalado (Linux puede necesitar además una partición de intercambio).
 - **Una o varias particiones de datos**, separadas del sistema: si hay que reinstalar o formatear el sistema operativo, los documentos no se pierden.
