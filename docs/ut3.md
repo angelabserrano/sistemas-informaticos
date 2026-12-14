@@ -646,7 +646,7 @@ Durante el resto del asistente configura: idioma español (España), teclado esp
 **Actividad 3.3 — Arranque dual y reparación de GRUB**
 {: .actividad-titulo}
 
-**Actividad individual.** En una máquina virtual de VirtualBox, instala **Windows 11** y a continuación **Ubuntu Desktop 22.04 LTS** en el mismo disco para configurar un **arranque dual** con GRUB. Simula después un fallo del gestor de arranque y **repara GRUB desde el *live CD*** de Ubuntu. Documenta todo en un **manual con capturas de pantalla de cada paso**, igual que en la Actividad 3.2.
+**Actividad individual.** En una máquina virtual de VirtualBox, instala **Windows 11** y a continuación **Ubuntu Desktop 22.04 LTS** en el mismo disco para configurar un **arranque dual** con GRUB. Simula después un fallo del gestor de arranque. Como parte **opcional para subir nota**, **repara GRUB desde el *live CD*** de Ubuntu. Documenta todo en un **manual con capturas de pantalla de cada paso**, igual que en la Actividad 3.2.
 
 !!! info "Por qué Ubuntu 22.04 y no 24.04"
     Ubuntu 24.04 da problemas gráficos en VirtualBox (pantalla negra al arrancar o al iniciar sesión; ver la Actividad 3.2). La 22.04 funciona sin problemas en VirtualBox, su instalador clásico detecta Windows y permite particionar el espacio libre con la opción **Más opciones**. Además, desde su modo *live* (**Probar Ubuntu**) se repara GRUB sin instalar nada.
@@ -741,7 +741,12 @@ mountvol S: /D               # desmonta la ESP
 
 Reinicia: el equipo arranca **directamente en Windows**, sin menú de GRUB. Captura ese arranque. Ubuntu sigue intacto en su partición; solo se ha perdido el gestor de arranque (punto 3.5.2, *pérdida del gestor de arranque*).
 
-**7. Reparación de GRUB desde el *live CD***
+Si no vas a hacer la parte 7, restaura después la instantánea `Arranque dual OK` para recuperar el arranque dual.
+
+**7. Reparación de GRUB desde el *live CD* (opcional, para subir nota)**
+
+!!! tip "Parte opcional"
+    Esta parte no es obligatoria. Si la haces y la documentas correctamente, **sube la nota** de la actividad. Si no la haces, la actividad se evalúa sobre las partes 1 a 6.
 
 1. Arranca desde la ISO de Ubuntu (paso 4.1) y elige **Probar Ubuntu**. Abre una terminal.
 2. Identifica las particiones con `sudo lsblk -f`: la **raíz de Ubuntu** es la `ext4` y la **ESP** es la `vfat` pequeña (normalmente `/dev/sda1`). En los comandos siguientes, sustituye `sdaX` por la raíz y `sdaY` por la ESP.
@@ -760,23 +765,24 @@ Reinicia: el equipo arranca **directamente en Windows**, sin menú de GRUB. Capt
 4. Apaga, retira la ISO y arranca: debe volver el **menú de GRUB** con los dos sistemas. Comprueba que arrancan ambos y repite `ls /boot/efi/EFI` y `efibootmgr -v` desde Ubuntu para demostrar que `ubuntu` ha vuelto.
 
 ??? note "Alternativa: Boot-Repair"
-    Boot-Repair es una herramienta gráfica que automatiza la reparación. Desde el modo *live*: `sudo add-apt-repository ppa:yannubuntu/boot-repair`, `sudo apt install -y boot-repair`, ejecútala y pulsa **Reparación recomendada**. Puedes usarla para comparar, pero en el manual debe estar documentada la reparación manual del paso 7.
+    Boot-Repair es una herramienta gráfica que automatiza la reparación. Desde el modo *live*: `sudo add-apt-repository ppa:yannubuntu/boot-repair`, `sudo apt install -y boot-repair`, ejecútala y pulsa **Reparación recomendada**. Puedes usarla para comparar, pero si haces la parte opcional, en el manual debe estar documentada la reparación manual del paso 7.
 
 > 📖 **Guías complementarias:** [Administrar particiones con el disco de instalación de Ubuntu, incluso en sistemas con Windows](https://somebooks.es/administrar-particiones-con-el-disco-de-instalacion-de-ubuntu-incluso-en-sistemas-con-windows/) (uso del modo *live* sobre un disco con Windows) y [Obtener el menú de GRUB en Ubuntu 24.04 LTS](https://somebooks.es/obtener-el-menu-de-grub-en-ubuntu-24-04-lts/) (configuración de GRUB; en 22.04 es igual).
 
 **Entrega:** un **manual con capturas de cada paso**, en un único **PDF** subido a Aules:
 
 - **Portada** con tu nombre, la fecha, las versiones de Windows y Ubuntu y la máquina virtual utilizada.
-- **Un apartado por fase** (preparación, creación de la VM, instalación de Windows, instalación de Ubuntu, comprobación, fallo y reparación), con **pasos numerados**, su captura y una breve explicación. Las capturas deben ser tuyas. No copies capturas ni textos de las guías.
+- **Un apartado por fase** (preparación, creación de la VM, instalación de Windows, instalación de Ubuntu, comprobación, fallo y, si la haces, reparación), con **pasos numerados**, su captura y una breve explicación. Las capturas deben ser tuyas. No copies capturas ni textos de las guías.
 - Un **esquema del disco** final (particiones, tamaños, sistemas de archivos y qué sistema usa cada una).
-- Una **explicación con tus palabras** de por qué se perdió el arranque de Ubuntu y qué hace cada comando de la reparación.
+- Una **explicación con tus palabras** de por qué se perdió el arranque de Ubuntu y, si haces la parte opcional, qué hace cada comando de la reparación.
 - Un apartado final de **incidencias** (descripción, prioridad, acciones realizadas y estado; punto 3.5.5). Si no surge ninguna, indícalo.
 
 !!! note "Qué se valora"
     - Que el arranque dual funcione: GRUB muestra los dos sistemas y ambos arrancan.
     - Que el particionado respete Windows y reutilice su partición EFI.
-    - Que el fallo y la reparación estén documentados con capturas de antes y después (`dir S:\EFI`, `ls /boot/efi/EFI`, `efibootmgr -v`).
+    - Que el fallo esté documentado con capturas de antes y después (`dir S:\EFI` y el arranque directo en Windows).
     - Que se entienda y explique qué se ha hecho, no solo que se peguen los comandos.
+    - **Para subir nota (parte 7):** que GRUB se haya reparado desde el *live CD* y se demuestre con capturas (`ls /boot/efi/EFI`, `efibootmgr -v` y el menú de GRUB con los dos sistemas).
 
 **Actividad 3.4 — Snapshots y virtualización**
 {: .actividad-titulo}
