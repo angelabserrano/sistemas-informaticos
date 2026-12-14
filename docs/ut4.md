@@ -104,6 +104,8 @@ Una **copia de seguridad (backup)** es una duplicación de la información que p
 !!! warning "Una copia sin probar no es una copia fiable"
     Es tan importante hacer copias de seguridad como **verificar periódicamente que se pueden restaurar** correctamente. Una copia corrupta o incompleta solo se descubre, en el peor de los casos, cuando ya se necesita.
 
+<!-- Actividades ocultas temporalmente
+
 ## Actividades
 
 **Actividad 4.1 — Particionado y volúmenes**
@@ -115,3 +117,5 @@ En una máquina virtual Linux, añade un disco virtual adicional, particiónalo 
 {: .actividad-titulo}
 
 Plantea una estrategia de copia de seguridad 3-2-1 para los datos de una pequeña empresa (documentos de facturación, código fuente de un proyecto y una base de datos). Indica qué tipo de copia (completa, incremental o diferencial) aplicarías cada día de la semana y justifica la elección en términos de espacio ocupado y tiempo de restauración.
+
+-->
