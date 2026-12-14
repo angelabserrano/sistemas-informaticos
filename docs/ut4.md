@@ -203,14 +203,87 @@ Escribe un párrafo final en el que recomiendes un sistema de archivos para cada
 - Las **capturas** de la Parte C, en las que se vea tu usuario o el nombre de tu VM.
 - Un apartado final de **fuentes consultadas**.
 
+**Actividad 4.2 — Investigación: niveles RAID y su uso real**
+{: .actividad-titulo}
+
+**Actividad individual.** Amplía lo visto en el punto 4.2 sobre RAID: investiga los niveles más utilizados, cómo se implementan y en qué situaciones conviene cada uno. El resultado es un **informe** con tablas, esquemas, cálculos y explicaciones escritas por ti.
+
+**Parte A. Conceptos básicos**
+
+Explica con tus palabras, en uno o dos párrafos cada uno:
+
+1. Qué significa **RAID** y qué tres objetivos puede perseguir: rendimiento, tolerancia a fallos o capacidad.
+2. Las tres técnicas en las que se basan los niveles RAID: **seccionado** (*striping*), **reflejado** (*mirroring*) y **paridad**. Incluye un esquema propio de cada una, con bloques de datos repartidos entre los discos.
+3. Qué es un **disco de reserva** (*hot spare*) y qué es la **reconstrucción** (*rebuild*) de un conjunto RAID.
+4. Qué es **JBOD** y por qué no es un nivel RAID propiamente dicho.
+
+**Parte B. Comparativa de niveles**
+
+Elabora una tabla comparativa de los niveles **RAID 0, 1, 5, 6 y 10 (1+0)**, con estas columnas:
+
+| Nivel | Técnica | Discos mínimos | Capacidad útil | Discos que pueden fallar | Rendimiento en lectura | Rendimiento en escritura | Uso típico |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| RAID 0 | | | | | | | |
+| ... | | | | | | | |
+
+Para cada nivel añade un **esquema** de cómo se reparten los datos (puedes dibujarlo a mano o con una herramienta como draw.io). Menciona brevemente para qué existían los niveles RAID 2, 3 y 4 y por qué casi no se usan hoy.
+
+**Parte C. Cálculos**
+
+Dispones de **4 discos de 4 TB**. Calcula, para RAID 0, 1 (en pares), 5, 6 y 10:
+
+- La capacidad útil y el porcentaje de espacio aprovechado.
+- Cuántos discos pueden fallar sin perder datos y, si depende de *cuáles* fallen, explica por qué.
+
+Repite el cálculo de RAID 5 y RAID 6 con **6 discos de 4 TB** y comenta cómo cambia el aprovechamiento.
+
+**Parte D. Implementación**
+
+Investiga y compara las tres formas de montar un RAID:
+
+| Tipo | Ejemplos | Ventajas | Inconvenientes |
+| --- | --- | --- | --- |
+| RAID por **hardware** (controladora dedicada) | | | |
+| RAID por **software** del SO | `mdadm` (Linux), Espacios de almacenamiento y discos dinámicos (Windows) | | |
+| ***Fake RAID*** (de la BIOS/UEFI de la placa base) | | | |
+
+Responde además:
+
+1. ¿Qué aportan **ZFS (RAID-Z1, RAID-Z2)** y **Btrfs** frente a un RAID clásico con `mdadm`? Investiga el problema del **agujero de escritura** (*write hole*) del RAID 5.
+2. ¿Por qué muchos fabricantes desaconsejan RAID 5 con discos de gran capacidad? Relaciónalo con el tiempo de reconstrucción y con los **errores de lectura irrecuperables** (URE).
+3. ¿Qué nivel RAID usan por defecto los **NAS** domésticos (por ejemplo, Synology SHR o QNAP)? Busca un ejemplo concreto.
+4. Explica con un ejemplo por qué **RAID no es una copia de seguridad** (punto 4.2).
+
+**Parte E. Casos prácticos**
+
+Recomienda un nivel RAID (o ninguno) para cada caso y justifícalo en términos de coste, rendimiento y tolerancia a fallos:
+
+1. Un equipo de edición de vídeo que necesita la máxima velocidad; los proyectos se guardan además en un servidor.
+2. El servidor de archivos de una gestoría con 10 empleados, con presupuesto ajustado.
+3. Un servidor de bases de datos con muchas escrituras que no puede detenerse.
+4. Un NAS para guardar las copias de seguridad de una pyme, con 8 discos grandes.
+
+???+ example "Ampliación (opcional): RAID 1 por software en tu VM"
+    Si quieres comprobarlo en la práctica, en la VM Ubuntu de la Actividad 3.2 (apágala y toma antes una **instantánea**):
+
+    1. Añade en VirtualBox **dos discos virtuales** nuevos de 1 GB.
+    2. Instala la herramienta con `sudo apt install mdadm` y crea el RAID 1 con `sudo mdadm --create /dev/md0 --level=1 --raid-devices=2 /dev/sdb /dev/sdc` (comprueba antes con `lsblk` los nombres de tus discos).
+    3. Dale formato `ext4`, móntalo en `/mnt/raid` y copia algunos archivos.
+    4. Consulta el estado con `cat /proc/mdstat` y `sudo mdadm --detail /dev/md0`.
+    5. Simula el fallo de un disco con `sudo mdadm /dev/md0 --fail /dev/sdc` y comprueba que los archivos siguen accesibles.
+
+    Adjunta capturas de cada paso si lo haces.
+
+**Entrega:** un único **PDF** subido a Aules, con portada (nombre y fecha), un apartado por cada parte (A a E) con los esquemas, tablas y cálculos, y un apartado final de **fuentes consultadas**. Cita siempre de dónde sacas cada dato y escribe las explicaciones con tus propias palabras.
+
 <!-- Actividades ocultas temporalmente
 
-**Actividad 4.2 — Particionado y volúmenes**
+**Actividad 4.3 — Particionado y volúmenes**
 {: .actividad-titulo}
 
 En una máquina virtual Linux, añade un disco virtual adicional, particiónalo con `fdisk` o `parted`, formatea la partición con `ext4` y móntala de forma persistente en `/mnt/datos` (editando `/etc/fstab`). Repite el proceso creando un volumen lógico LVM (PV, VG, LV) sobre otro disco adicional y compara ambos enfoques.
 
-**Actividad 4.3 — Estrategia de copias de seguridad**
+**Actividad 4.4 — Estrategia de copias de seguridad**
 {: .actividad-titulo}
 
 Plantea una estrategia de copia de seguridad 3-2-1 para los datos de una pequeña empresa (documentos de facturación, código fuente de un proyecto y una base de datos). Indica qué tipo de copia (completa, incremental o diferencial) aplicarías cada día de la semana y justifica la elección en términos de espacio ocupado y tiempo de restauración.
