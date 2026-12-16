@@ -166,7 +166,18 @@ nano index.html
 
 En la parte inferior de `nano` aparecen los atajos; el símbolo `^` significa `Ctrl`.
 
-### 4.2.8. `cat` — mostrar el contenido de un archivo
+### 4.2.8. `touch` — crear archivos vacíos
+
+Crea uno o varios archivos **vacíos**. Es más rápido que abrir `nano` cuando solo necesitas que el archivo exista.
+
+```bash
+touch index.html                     # crea un archivo vacío
+touch contacto.html estilos.css      # crea varios a la vez
+```
+
+Si el archivo **ya existe**, `touch` no borra ni cambia su contenido: solo actualiza su fecha de modificación.
+
+### 4.2.9. `cat` — mostrar el contenido de un archivo
 
 *Concatenate.* Muestra en pantalla el contenido de uno o varios archivos de texto.
 
@@ -177,7 +188,7 @@ cat cabecera.html pie.html   # muestra uno detrás de otro (los "concatena")
 
 Es útil para consultar archivos cortos sin abrir un editor.
 
-### 4.2.9. `cp` — copiar archivos y directorios
+### 4.2.10. `cp` — copiar archivos y directorios
 
 *Copy.* Sintaxis: `cp origen destino`.
 
@@ -191,7 +202,7 @@ cp -i index.html backup/         # pregunta antes de sobrescribir
 - Para copiar un **directorio** es obligatorio `-r` (*recursivo*); sin ella, `cp` lo omite y avisa.
 - Si en el destino ya existe un archivo con ese nombre, `cp` lo **sobrescribe sin preguntar** (salvo que uses `-i`).
 
-### 4.2.10. `mv` — mover y renombrar
+### 4.2.11. `mv` — mover y renombrar
 
 *Move.* Sintaxis: `mv origen destino`. Sirve para **dos cosas**:
 
@@ -204,7 +215,7 @@ mv -i index.html backup/         # pregunta antes de sobrescribir
 
 Igual que `cp`, si el destino ya existe lo **sobrescribe sin preguntar** salvo con `-i`.
 
-### 4.2.11. `rm` — borrar archivos y directorios
+### 4.2.12. `rm` — borrar archivos y directorios
 
 *Remove.*
 
@@ -220,7 +231,47 @@ Sin `-r`, `rm` no borra directorios y muestra un error.
 !!! danger "rm no usa papelera"
     Lo que se borra con `rm` **desaparece directamente**, no va a la papelera y no se puede recuperar. Revisa bien el comando antes de pulsar `Intro`, sobre todo con `rm -r`.
 
-### 4.2.12. Comodines
+### 4.2.13. `rmdir` — borrar directorios vacíos
+
+*Remove directory.* Borra un directorio **solo si está vacío**.
+
+```bash
+rmdir pruebas
+```
+
+Si el directorio contiene algo, da error («El directorio no está vacío») y no borra nada. Por eso es más seguro que `rm -r`: nunca elimina archivos por descuido.
+
+### 4.2.14. Obtener ayuda: `man` y `--help`
+
+No hace falta memorizar todas las opciones de cada comando: el propio sistema las documenta.
+
+```bash
+man ls        # manual completo del comando ls
+ls --help     # resumen breve de sus opciones
+```
+
+Dentro de `man`:
+
+| Tecla | Acción |
+| --- | --- |
+| Flechas / `Espacio` | Desplazarse por el manual |
+| `/` + texto | Buscar ese texto (`n` salta a la siguiente coincidencia) |
+| `q` | Salir |
+
+!!! note "El caso de cd"
+    `cd` no es un programa, sino una orden interna de la propia terminal, así que `man cd` no encuentra nada. Su ayuda se consulta con `help cd`.
+
+### 4.2.15. `history` — órdenes anteriores
+
+Muestra, numeradas, las órdenes que has escrito en la terminal.
+
+```bash
+history
+```
+
+Para no volver a escribir una orden, usa las flechas **↑** y **↓**: recorren el historial y puedes editar la orden antes de pulsar `Intro`.
+
+### 4.2.16. Comodines
 
 Los **comodines** permiten referirse a **varios archivos a la vez** mediante un patrón, en lugar de escribir sus nombres uno a uno. Se pueden usar con cualquier comando que reciba nombres de archivo: `ls`, `cp`, `mv`, `rm`, `cat`...
 
@@ -256,7 +307,7 @@ ls foto[1-3].jpg            # foto1.jpg, foto2.jpg y foto3.jpg
     rm copia_*      # 2. solo entonces los borro
     ```
 
-### 4.2.13. Ejemplo completo: estructura de un proyecto web
+### 4.2.17. Ejemplo completo: estructura de un proyecto web
 
 ```bash
 cd ~                                   # partimos del directorio personal
@@ -273,7 +324,7 @@ cp -r mi_web mi_web_backup             # copia de seguridad del proyecto
 rm -r mi_web_backup                    # (cuando ya no la necesitemos)
 ```
 
-### 4.2.14. Resumen
+### 4.2.18. Resumen
 
 | Comando | Para qué sirve | Opciones más usadas |
 | --- | --- | --- |
@@ -282,10 +333,14 @@ rm -r mi_web_backup                    # (cuando ya no la necesitemos)
 | `ls` | Listar contenido | `-l`, `-a`, `-h` |
 | `mkdir` | Crear directorios | `-p` |
 | `nano` | Crear y editar archivos de texto | `Ctrl+O` guardar, `Ctrl+X` salir |
+| `touch` | Crear archivos vacíos | — |
 | `cat` | Mostrar el contenido de archivos | — |
 | `cp` | Copiar | `-r`, `-i` |
 | `mv` | Mover o renombrar | `-i` |
 | `rm` | Borrar (sin papelera) | `-r`, `-i` |
+| `rmdir` | Borrar directorios vacíos | — |
+| `man`, `--help` | Consultar la ayuda de un comando | `q` para salir de `man` |
+| `history` | Ver las órdenes anteriores | Flechas ↑ ↓ |
 | `*`, `?`, `[ ]` | Comodines: varios archivos a la vez | Probar con `ls` antes de `rm` |
 
 ## 4.3. Administración de discos: particiones y volúmenes
