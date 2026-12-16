@@ -206,7 +206,43 @@ Sin `-r`, `rm` no borra directorios y muestra un error.
 !!! danger "rm no usa papelera"
     Lo que se borra con `rm` **desaparece directamente**, no va a la papelera y no se puede recuperar. Revisa bien el comando antes de pulsar `Intro`, sobre todo con `rm -r`.
 
-### 4.2.11. Ejemplo completo: estructura de un proyecto web
+### 4.2.11. Comodines
+
+Los **comodines** permiten referirse a **varios archivos a la vez** mediante un patrón, en lugar de escribir sus nombres uno a uno. Se pueden usar con cualquier comando que reciba nombres de archivo: `ls`, `cp`, `mv`, `rm`, `cat`...
+
+| Comodín | Significado | Ejemplo | Coincide con |
+| --- | --- | --- | --- |
+| `*` | Cualquier cadena de caracteres (incluso ninguno) | `*.html` | `index.html`, `contacto.html` |
+| `?` | Exactamente un carácter cualquiera | `foto?.jpg` | `foto1.jpg`, `fotoA.jpg` (no `foto10.jpg`) |
+| `[ ]` | Un carácter de los indicados | `foto[123].jpg` | `foto1.jpg`, `foto2.jpg`, `foto3.jpg` |
+| `[a-z]` | Un carácter dentro del rango | `tema[1-5].md` | `tema1.md` ... `tema5.md` |
+| `[! ]` | Un carácter que **no** esté entre los indicados | `[!i]*` | Todo lo que no empieza por `i` |
+
+```bash
+ls *.html                   # todos los archivos que terminan en .html
+cp *.css css/               # copia todas las hojas de estilo al directorio css
+mv *.jpg *.png img/         # mueve todas las imágenes jpg y png a img
+cat cap?.txt                # muestra cap1.txt, cap2.txt... (un solo carácter)
+rm copia_*                  # borra todo lo que empieza por "copia_"
+ls foto[1-3].jpg            # foto1.jpg, foto2.jpg y foto3.jpg
+```
+
+**¿Quién interpreta los comodines?** No es el comando, sino la propia terminal (el *shell*): antes de ejecutar la orden, sustituye el patrón por la lista de nombres que coinciden. Así, si en el directorio hay `a.html` y `b.html`, al escribir `rm *.html` lo que realmente se ejecuta es `rm a.html b.html`.
+
+!!! note "Detalles a tener en cuenta"
+    - `*` **no incluye los archivos ocultos** (los que empiezan por punto): `ls *` no muestra `.bashrc`.
+    - Si ningún archivo coincide con el patrón, el shell lo deja tal cual y el comando da error porque busca un archivo con ese nombre literal: `ls *.pdf` → «No existe el archivo o el directorio».
+    - Entre comillas, los comodines **no se expanden**: `ls "*.html"` busca un archivo que se llame literalmente `*.html`.
+
+!!! danger "Comodines y rm"
+    `rm *` borra **todos** los archivos del directorio actual, y `rm -r *` también todos sus subdirectorios, sin papelera. Antes de borrar con un comodín, **prueba el mismo patrón con `ls`** para ver exactamente qué archivos se van a borrar:
+
+    ```bash
+    ls copia_*      # 1. compruebo qué archivos coinciden
+    rm copia_*      # 2. solo entonces los borro
+    ```
+
+### 4.2.12. Ejemplo completo: estructura de un proyecto web
 
 ```bash
 cd ~                                   # partimos del directorio personal
@@ -222,7 +258,7 @@ cp -r mi_web mi_web_backup             # copia de seguridad del proyecto
 rm -r mi_web_backup                    # (cuando ya no la necesitemos)
 ```
 
-### 4.2.12. Resumen
+### 4.2.13. Resumen
 
 | Comando | Para qué sirve | Opciones más usadas |
 | --- | --- | --- |
@@ -234,6 +270,7 @@ rm -r mi_web_backup                    # (cuando ya no la necesitemos)
 | `cp` | Copiar | `-r`, `-i` |
 | `mv` | Mover o renombrar | `-i` |
 | `rm` | Borrar (sin papelera) | `-r`, `-i` |
+| `*`, `?`, `[ ]` | Comodines: varios archivos a la vez | Probar con `ls` antes de `rm` |
 
 ## 4.3. Administración de discos: particiones y volúmenes
 
