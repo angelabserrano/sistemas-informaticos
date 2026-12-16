@@ -94,7 +94,21 @@ Una **ruta** indica dónde está un archivo o directorio dentro del árbol de di
 !!! note "Nombres con espacios"
     Si un nombre contiene espacios, escríbelo entre comillas (`cd "mis documentos"`). Para evitar problemas, en informática es habitual no usar espacios ni tildes en los nombres: `mis_documentos`.
 
-### 4.2.3. `cd` — cambiar de directorio
+### 4.2.3. `pwd` — mostrar el directorio actual
+
+*Print working directory.* Muestra la **ruta absoluta** del directorio en el que te encuentras.
+
+```bash
+pwd
+```
+
+```text
+/home/alumno/proyecto/css
+```
+
+El prompt también indica dónde estás, pero de forma abreviada (`~/proyecto/css`); `pwd` da siempre la ruta completa. Es útil para comprobar dónde has llegado después de varios `cd`.
+
+### 4.2.4. `cd` — cambiar de directorio
 
 *Change directory.* Cambia el directorio de trabajo.
 
@@ -107,7 +121,7 @@ cd ~             # vuelve al directorio personal
 cd               # sin argumentos: también vuelve al directorio personal
 ```
 
-### 4.2.4. `ls` — listar el contenido de un directorio
+### 4.2.5. `ls` — listar el contenido de un directorio
 
 *List.* Muestra los archivos y directorios. Sin argumentos, lista el directorio actual.
 
@@ -122,7 +136,7 @@ ls -lh           # formato largo con tamaños legibles (K, M, G)
 !!! info "Archivos ocultos"
     En GNU/Linux, un archivo o directorio es **oculto** si su nombre empieza por un punto (p. ej. `.bashrc`). `ls -a` también muestra las entradas `.` y `..`, que existen en todos los directorios.
 
-### 4.2.5. `mkdir` — crear directorios
+### 4.2.6. `mkdir` — crear directorios
 
 *Make directory.*
 
@@ -134,7 +148,7 @@ mkdir -p proyecto/assets/img    # crea también los directorios intermedios que 
 
 Sin `-p`, si `proyecto/assets` no existe, `mkdir proyecto/assets/img` da error.
 
-### 4.2.6. `nano` — editar archivos de texto
+### 4.2.7. `nano` — editar archivos de texto
 
 Editor de texto que funciona dentro de la terminal. Si el archivo no existe, lo crea al guardar.
 
@@ -152,7 +166,7 @@ nano index.html
 
 En la parte inferior de `nano` aparecen los atajos; el símbolo `^` significa `Ctrl`.
 
-### 4.2.7. `cat` — mostrar el contenido de un archivo
+### 4.2.8. `cat` — mostrar el contenido de un archivo
 
 *Concatenate.* Muestra en pantalla el contenido de uno o varios archivos de texto.
 
@@ -163,7 +177,7 @@ cat cabecera.html pie.html   # muestra uno detrás de otro (los "concatena")
 
 Es útil para consultar archivos cortos sin abrir un editor.
 
-### 4.2.8. `cp` — copiar archivos y directorios
+### 4.2.9. `cp` — copiar archivos y directorios
 
 *Copy.* Sintaxis: `cp origen destino`.
 
@@ -177,7 +191,7 @@ cp -i index.html backup/         # pregunta antes de sobrescribir
 - Para copiar un **directorio** es obligatorio `-r` (*recursivo*); sin ella, `cp` lo omite y avisa.
 - Si en el destino ya existe un archivo con ese nombre, `cp` lo **sobrescribe sin preguntar** (salvo que uses `-i`).
 
-### 4.2.9. `mv` — mover y renombrar
+### 4.2.10. `mv` — mover y renombrar
 
 *Move.* Sintaxis: `mv origen destino`. Sirve para **dos cosas**:
 
@@ -190,7 +204,7 @@ mv -i index.html backup/         # pregunta antes de sobrescribir
 
 Igual que `cp`, si el destino ya existe lo **sobrescribe sin preguntar** salvo con `-i`.
 
-### 4.2.10. `rm` — borrar archivos y directorios
+### 4.2.11. `rm` — borrar archivos y directorios
 
 *Remove.*
 
@@ -206,7 +220,7 @@ Sin `-r`, `rm` no borra directorios y muestra un error.
 !!! danger "rm no usa papelera"
     Lo que se borra con `rm` **desaparece directamente**, no va a la papelera y no se puede recuperar. Revisa bien el comando antes de pulsar `Intro`, sobre todo con `rm -r`.
 
-### 4.2.11. Comodines
+### 4.2.12. Comodines
 
 Los **comodines** permiten referirse a **varios archivos a la vez** mediante un patrón, en lugar de escribir sus nombres uno a uno. Se pueden usar con cualquier comando que reciba nombres de archivo: `ls`, `cp`, `mv`, `rm`, `cat`...
 
@@ -242,12 +256,13 @@ ls foto[1-3].jpg            # foto1.jpg, foto2.jpg y foto3.jpg
     rm copia_*      # 2. solo entonces los borro
     ```
 
-### 4.2.12. Ejemplo completo: estructura de un proyecto web
+### 4.2.13. Ejemplo completo: estructura de un proyecto web
 
 ```bash
 cd ~                                   # partimos del directorio personal
 mkdir -p mi_web/css mi_web/js mi_web/img
 cd mi_web
+pwd                                    # comprobamos dónde estamos: /home/alumno/mi_web
 nano index.html                        # escribimos la página y guardamos
 nano estilos.css                       # creamos la hoja de estilos... en el sitio equivocado
 mv estilos.css css/                    # la movemos a su carpeta
@@ -258,10 +273,11 @@ cp -r mi_web mi_web_backup             # copia de seguridad del proyecto
 rm -r mi_web_backup                    # (cuando ya no la necesitemos)
 ```
 
-### 4.2.13. Resumen
+### 4.2.14. Resumen
 
 | Comando | Para qué sirve | Opciones más usadas |
 | --- | --- | --- |
+| `pwd` | Mostrar el directorio actual | — |
 | `cd` | Cambiar de directorio | `cd ..`, `cd ~` |
 | `ls` | Listar contenido | `-l`, `-a`, `-h` |
 | `mkdir` | Crear directorios | `-p` |
