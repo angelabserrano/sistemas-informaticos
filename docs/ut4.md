@@ -42,7 +42,200 @@ Un **sistema de archivos** define cómo se organiza, nombra y almacena la inform
 
 **Montaje (mount):** proceso de asociar una unidad o partición a un punto concreto del árbol de directorios (en Linux, mediante el comando `mount` o el archivo `/etc/fstab` para montajes automáticos al arrancar).
 
-## 4.2. Administración de discos: particiones y volúmenes
+## 4.2. Trabajo con archivos y directorios desde la terminal
+
+La **terminal** (o consola) permite manejar el sistema escribiendo órdenes. Todo lo que se hace con el explorador de archivos (crear carpetas, copiar, mover, borrar...) se puede hacer también con comandos, y en un servidor sin entorno gráfico es la única forma de hacerlo.
+
+Al abrirla aparece el **prompt**, que indica que el sistema espera una orden:
+
+```text
+alumno@ubuntu:~$
+```
+
+| Parte | Significado |
+| --- | --- |
+| `alumno` | Usuario con el que se ha iniciado sesión |
+| `ubuntu` | Nombre del equipo |
+| `~` | Directorio en el que te encuentras (`~` = tu directorio personal) |
+| `$` | Usuario normal (en el administrador, `root`, el prompt termina en `#`) |
+
+### 4.2.1. Sintaxis de un comando
+
+```text
+comando [opciones] [argumentos]
+```
+
+- **Opciones**: modifican el comportamiento del comando. Empiezan por `-` y se pueden combinar (`ls -l -a` equivale a `ls -la`).
+- **Argumentos**: indican sobre qué actúa el comando (un archivo, un directorio...).
+- Los corchetes indican que esa parte es **opcional**: no se escriben.
+
+!!! warning "Mayúsculas y minúsculas"
+    GNU/Linux **distingue entre mayúsculas y minúsculas**: `Proyecto`, `proyecto` y `PROYECTO` son tres nombres distintos. Lo mismo ocurre con los comandos y sus opciones.
+
+!!! tip "Autocompletar con el tabulador"
+    Si escribes el principio de un nombre y pulsas **Tab**, la terminal lo completa. Si hay varias posibilidades, pulsa **Tab** dos veces para verlas. Ahorra tiempo y evita errores al escribir.
+
+### 4.2.2. Rutas absolutas y relativas
+
+Una **ruta** indica dónde está un archivo o directorio dentro del árbol de directorios (ver 4.1).
+
+| Símbolo | Significado |
+| --- | --- |
+| `/` | Directorio raíz (al principio de una ruta) o separador entre directorios |
+| `~` | Directorio personal del usuario (p. ej. `/home/alumno`) |
+| `.` | Directorio actual |
+| `..` | Directorio padre (el que contiene al actual) |
+
+- **Ruta absoluta**: empieza por `/` y describe el camino completo desde la raíz. Funciona igual estés donde estés.
+  `/home/alumno/proyecto/css/estilos.css`
+- **Ruta relativa**: no empieza por `/` y se interpreta a partir del directorio en el que estás.
+  Si estás en `/home/alumno/proyecto`, la ruta `css/estilos.css` lleva al mismo archivo.
+
+!!! note "Nombres con espacios"
+    Si un nombre contiene espacios, escríbelo entre comillas (`cd "mis documentos"`). Para evitar problemas, en informática es habitual no usar espacios ni tildes en los nombres: `mis_documentos`.
+
+### 4.2.3. `cd` — cambiar de directorio
+
+*Change directory.* Cambia el directorio de trabajo.
+
+```bash
+cd /etc          # ruta absoluta: va a /etc
+cd proyecto      # ruta relativa: entra en "proyecto" dentro del directorio actual
+cd ..            # sube al directorio padre
+cd ../..         # sube dos niveles
+cd ~             # vuelve al directorio personal
+cd               # sin argumentos: también vuelve al directorio personal
+```
+
+### 4.2.4. `ls` — listar el contenido de un directorio
+
+*List.* Muestra los archivos y directorios. Sin argumentos, lista el directorio actual.
+
+```bash
+ls               # contenido del directorio actual
+ls /etc          # contenido de otro directorio
+ls -l            # formato largo: permisos, propietario, tamaño, fecha...
+ls -a            # incluye los archivos ocultos
+ls -lh           # formato largo con tamaños legibles (K, M, G)
+```
+
+!!! info "Archivos ocultos"
+    En GNU/Linux, un archivo o directorio es **oculto** si su nombre empieza por un punto (p. ej. `.bashrc`). `ls -a` también muestra las entradas `.` y `..`, que existen en todos los directorios.
+
+### 4.2.5. `mkdir` — crear directorios
+
+*Make directory.*
+
+```bash
+mkdir proyecto                  # crea un directorio
+mkdir css js img                # crea varios a la vez
+mkdir -p proyecto/assets/img    # crea también los directorios intermedios que no existan
+```
+
+Sin `-p`, si `proyecto/assets` no existe, `mkdir proyecto/assets/img` da error.
+
+### 4.2.6. `nano` — editar archivos de texto
+
+Editor de texto que funciona dentro de la terminal. Si el archivo no existe, lo crea al guardar.
+
+```bash
+nano index.html
+```
+
+| Atajo | Acción |
+| --- | --- |
+| `Ctrl` + `O` | Guardar (pide confirmar el nombre: pulsa `Intro`) |
+| `Ctrl` + `X` | Salir (si hay cambios sin guardar, pregunta si quieres guardarlos) |
+| `Ctrl` + `K` | Cortar la línea actual |
+| `Ctrl` + `U` | Pegar lo cortado |
+| `Ctrl` + `W` | Buscar texto |
+
+En la parte inferior de `nano` aparecen los atajos; el símbolo `^` significa `Ctrl`.
+
+### 4.2.7. `cat` — mostrar el contenido de un archivo
+
+*Concatenate.* Muestra en pantalla el contenido de uno o varios archivos de texto.
+
+```bash
+cat index.html               # muestra el archivo
+cat cabecera.html pie.html   # muestra uno detrás de otro (los "concatena")
+```
+
+Es útil para consultar archivos cortos sin abrir un editor.
+
+### 4.2.8. `cp` — copiar archivos y directorios
+
+*Copy.* Sintaxis: `cp origen destino`.
+
+```bash
+cp index.html index_copia.html   # copia con otro nombre en el mismo directorio
+cp index.html backup/            # copia dentro del directorio backup (mismo nombre)
+cp -r proyecto proyecto_v2       # copia un directorio con todo su contenido
+cp -i index.html backup/         # pregunta antes de sobrescribir
+```
+
+- Para copiar un **directorio** es obligatorio `-r` (*recursivo*); sin ella, `cp` lo omite y avisa.
+- Si en el destino ya existe un archivo con ese nombre, `cp` lo **sobrescribe sin preguntar** (salvo que uses `-i`).
+
+### 4.2.9. `mv` — mover y renombrar
+
+*Move.* Sintaxis: `mv origen destino`. Sirve para **dos cosas**:
+
+```bash
+mv estilos.css css/              # mover: lleva el archivo al directorio css
+mv inicio.html index.html        # renombrar: mismo directorio, nombre nuevo
+mv proyecto_v2 /tmp/             # también mueve directorios (no necesita -r)
+mv -i index.html backup/         # pregunta antes de sobrescribir
+```
+
+Igual que `cp`, si el destino ya existe lo **sobrescribe sin preguntar** salvo con `-i`.
+
+### 4.2.10. `rm` — borrar archivos y directorios
+
+*Remove.*
+
+```bash
+rm notas.txt              # borra un archivo
+rm a.txt b.txt            # borra varios
+rm -i notas.txt           # pide confirmación antes de borrar
+rm -r proyecto_viejo      # borra un directorio con todo su contenido
+```
+
+Sin `-r`, `rm` no borra directorios y muestra un error.
+
+!!! danger "rm no usa papelera"
+    Lo que se borra con `rm` **desaparece directamente**, no va a la papelera y no se puede recuperar. Revisa bien el comando antes de pulsar `Intro`, sobre todo con `rm -r`.
+
+### 4.2.11. Ejemplo completo: estructura de un proyecto web
+
+```bash
+cd ~                                   # partimos del directorio personal
+mkdir -p mi_web/css mi_web/js mi_web/img
+cd mi_web
+nano index.html                        # escribimos la página y guardamos
+nano estilos.css                       # creamos la hoja de estilos... en el sitio equivocado
+mv estilos.css css/                    # la movemos a su carpeta
+ls -l css                              # comprobamos que está allí
+cat index.html                         # revisamos el contenido de la página
+cd ..
+cp -r mi_web mi_web_backup             # copia de seguridad del proyecto
+rm -r mi_web_backup                    # (cuando ya no la necesitemos)
+```
+
+### 4.2.12. Resumen
+
+| Comando | Para qué sirve | Opciones más usadas |
+| --- | --- | --- |
+| `cd` | Cambiar de directorio | `cd ..`, `cd ~` |
+| `ls` | Listar contenido | `-l`, `-a`, `-h` |
+| `mkdir` | Crear directorios | `-p` |
+| `nano` | Crear y editar archivos de texto | `Ctrl+O` guardar, `Ctrl+X` salir |
+| `cat` | Mostrar el contenido de archivos | — |
+| `cp` | Copiar | `-r`, `-i` |
+| `mv` | Mover o renombrar | `-i` |
+| `rm` | Borrar (sin papelera) | `-r`, `-i` |
+
+## 4.3. Administración de discos: particiones y volúmenes
 
 **Particionar** un disco consiste en dividirlo lógicamente en secciones independientes, cada una con su propio sistema de archivos.
 
@@ -78,14 +271,14 @@ Un **sistema de archivos** define cómo se organiza, nombra y almacena la inform
 En Windows, estos niveles corresponden a los "discos dinámicos" ya mencionados (volumen seccionado = RAID 0, volumen reflejado = RAID 1); en Linux se gestionan por software con `mdadm`. Los servidores dedicados suelen usar además una controladora RAID hardware, más rápida y transparente para el sistema operativo.
 
 !!! warning "RAID no es una copia de seguridad"
-    El RAID protege frente al fallo de un disco, pero no frente a un borrado accidental, un ataque de ransomware o un error humano, que se replican igual en todos los discos del conjunto. Sigue siendo necesaria una copia de seguridad independiente (ver 4.3).
+    El RAID protege frente al fallo de un disco, pero no frente a un borrado accidental, un ataque de ransomware o un error humano, que se replican igual en todos los discos del conjunto. Sigue siendo necesaria una copia de seguridad independiente (ver 4.4).
 
 **Cuotas de disco:** permiten limitar el espacio que cada usuario puede ocupar en un volumen compartido, evitando que uno solo agote el espacio disponible para el resto.
 
 - **Windows**: se habilitan por volumen NTFS (propiedades del disco → pestaña Cuota, o mediante directiva de grupo), definiendo un límite y, opcionalmente, un nivel de advertencia previo.
 - **Linux**: el subsistema `quota` (comandos `edquota` para configurar y `repquota` para consultar) sobre sistemas de archivos que lo admitan (ext4 con las opciones `usrquota`/`grpquota`).
 
-## 4.3. Copias de seguridad y restauración
+## 4.4. Copias de seguridad y restauración
 
 Una **copia de seguridad (backup)** es una duplicación de la información que permite recuperarla ante un borrado accidental, un fallo de hardware, un ataque (p. ej. ransomware) o un desastre.
 
