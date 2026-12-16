@@ -1,0 +1,1583 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Apuntes del módulo Sistemas Informáticos - CFGS Desarrollo de Aplicaciones Web">
+      
+      
+        <meta name="author" content="Angela B. Serrano">
+      
+      
+        <link rel="canonical" href="https://angelabserrano.github.io/sistemas-informaticos/ut4/">
+      
+      
+        <link rel="prev" href="../plantilla-informe-instalacion/">
+      
+      
+        <link rel="next" href="../ut5/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>UT4. Configuración de sistemas GNU/Linux - Módulo: Sistemas Informáticos</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#ut4-configuracion-de-sistemas-gnulinux" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href=".." title="Módulo: Sistemas Informáticos" class="md-header__button md-logo" aria-label="Módulo: Sistemas Informáticos" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Módulo: Sistemas Informáticos
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              UT4. Configuración de sistemas GNU/Linux
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-orange"  aria-label="Modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="deep-orange"  aria-label="Modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Módulo: Sistemas Informáticos" class="md-nav__button md-logo" aria-label="Módulo: Sistemas Informáticos" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Módulo: Sistemas Informáticos
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT1. Arquitectura y componentes del sistema informático
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plantilla-ficha-tecnica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plantilla: ficha técnica de un equipo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guia-virtualbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guía: configuración de máquinas virtuales en VirtualBox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT2. Redes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT3. Instalación de sistemas operativos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plantilla-informe-instalacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plantilla: informe técnico de instalación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT4. Configuración de sistemas GNU/Linux
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT4. Configuración de sistemas GNU/Linux
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#41-sistemas-de-archivos-y-estructura-de-directorios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Sistemas de archivos y estructura de directorios
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#42-trabajo-con-archivos-y-directorios-desde-la-terminal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Trabajo con archivos y directorios desde la terminal
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.2. Trabajo con archivos y directorios desde la terminal">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#421-sintaxis-de-un-comando" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2.1. Sintaxis de un comando
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#422-rutas-absolutas-y-relativas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2.2. Rutas absolutas y relativas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#423-pwd-mostrar-el-directorio-actual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2.3. pwd — mostrar el directorio actual
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#424-cd-cambiar-de-directorio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2.4. cd — cambiar de directorio
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#425-ls-listar-el-contenido-de-un-directorio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2.5. ls — listar el contenido de un directorio
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#426-mkdir-crear-directorios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2.6. mkdir — crear directorios
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#427-nano-editar-archivos-de-texto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2.7. nano — editar archivos de texto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#428-touch-crear-archivos-vacios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2.8. touch — crear archivos vacíos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#429-cat-mostrar-el-contenido-de-un-archivo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2.9. cat — mostrar el contenido de un archivo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4210-cp-copiar-archivos-y-directorios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2.10. cp — copiar archivos y directorios
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4211-mv-mover-y-renombrar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2.11. mv — mover y renombrar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4212-rm-borrar-archivos-y-directorios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2.12. rm — borrar archivos y directorios
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4213-rmdir-borrar-directorios-vacios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2.13. rmdir — borrar directorios vacíos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4214-obtener-ayuda-man-y-help" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2.14. Obtener ayuda: man y --help
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4215-history-ordenes-anteriores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2.15. history — órdenes anteriores
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4216-comodines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2.16. Comodines
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4217-ejemplo-completo-estructura-de-un-proyecto-web" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2.17. Ejemplo completo: estructura de un proyecto web
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4218-resumen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2.18. Resumen
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#43-administracion-de-discos-particiones-y-volumenes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3. Administración de discos: particiones y volúmenes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#44-copias-de-seguridad-y-restauracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4. Copias de seguridad y restauración
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT5. Administración de sistemas GNU/Linux
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT6. Sistemas operativos en red
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="ut4-configuracion-de-sistemas-gnulinux">UT4. Configuración de sistemas GNU/Linux<a class="headerlink" href="#ut4-configuracion-de-sistemas-gnulinux" title="Permanent link">&para;</a></h1>
+<p><a href="../"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg></span> Volver al índice de todas las unidades</a></p>
+<div class="admonition tip">
+<p class="admonition-title">Duración</p>
+<p>20 horas</p>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Resultados de aprendizaje que se trabajan</p>
+<p><strong>RA3.</strong> Gestiona la información del sistema identificando estructuras de almacenamiento y aplicando medidas para asegurar la integridad de los datos.</p>
+</div>
+<h2 id="41-sistemas-de-archivos-y-estructura-de-directorios">4.1. Sistemas de archivos y estructura de directorios<a class="headerlink" href="#41-sistemas-de-archivos-y-estructura-de-directorios" title="Permanent link">&para;</a></h2>
+<p>Un <strong>sistema de archivos</strong> define cómo se organiza, nombra y almacena la información en una unidad de almacenamiento (qué metadatos se guardan de cada archivo, cómo se gestiona el espacio libre, qué tamaño máximo admite, etc.).</p>
+<p><strong>Sistemas de archivos más habituales:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Sistema de archivos</th>
+<th>SO principal</th>
+<th>Journaling</th>
+<th>Tamaño máx. de archivo</th>
+<th>Notas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FAT32</td>
+<td>Multiplataforma</td>
+<td>No</td>
+<td>4 GB</td>
+<td>Muy compatible, usado en pendrives</td>
+</tr>
+<tr>
+<td>exFAT</td>
+<td>Multiplataforma</td>
+<td>No</td>
+<td>Sin límite práctico</td>
+<td>Sustituto de FAT32 para unidades grandes</td>
+</tr>
+<tr>
+<td>NTFS</td>
+<td>Windows</td>
+<td>Sí</td>
+<td>Muy grande</td>
+<td>Soporta permisos, cifrado, compresión</td>
+</tr>
+<tr>
+<td>ext4</td>
+<td>Linux</td>
+<td>Sí</td>
+<td>Muy grande</td>
+<td>Sistema de archivos por defecto en muchas distros</td>
+</tr>
+<tr>
+<td>Btrfs / XFS</td>
+<td>Linux</td>
+<td>Sí</td>
+<td>Muy grande</td>
+<td>Snapshots, mayor rendimiento en servidores</td>
+</tr>
+<tr>
+<td>APFS</td>
+<td>macOS</td>
+<td>Sí</td>
+<td>Muy grande</td>
+<td>Optimizado para SSD</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Journaling:</strong> técnica por la que el sistema de archivos registra los cambios antes de aplicarlos, permitiendo recuperar la coherencia del sistema tras un corte de energía o un cuelgue, sin necesidad de revisar todo el disco.</p>
+<p><strong>Estructura de directorios:</strong></p>
+<ul>
+<li><strong>Windows</strong>: organización basada en <strong>unidades con letra</strong> (<code>C:</code>, <code>D:</code>...), cada una con su propia raíz y árbol de carpetas.</li>
+<li><strong>GNU/Linux</strong>: un único <strong>árbol jerárquico</strong> con raíz <code>/</code> (FHS - <em>Filesystem Hierarchy Standard</em>), donde las distintas unidades se <strong>montan</strong> como subdirectorios de ese árbol. Directorios más relevantes:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Directorio</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/bin</code>, <code>/usr/bin</code></td>
+<td>Programas y comandos básicos</td>
+</tr>
+<tr>
+<td><code>/etc</code></td>
+<td>Archivos de configuración del sistema</td>
+</tr>
+<tr>
+<td><code>/home</code></td>
+<td>Directorios personales de los usuarios</td>
+</tr>
+<tr>
+<td><code>/var</code></td>
+<td>Datos variables: logs, colas, cachés</td>
+</tr>
+<tr>
+<td><code>/mnt</code>, <code>/media</code></td>
+<td>Puntos de montaje de unidades adicionales</td>
+</tr>
+<tr>
+<td><code>/dev</code></td>
+<td>Archivos especiales que representan dispositivos</td>
+</tr>
+<tr>
+<td><code>/proc</code>, <code>/sys</code></td>
+<td>Información del kernel y procesos en ejecución</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Montaje (mount):</strong> proceso de asociar una unidad o partición a un punto concreto del árbol de directorios (en Linux, mediante el comando <code>mount</code> o el archivo <code>/etc/fstab</code> para montajes automáticos al arrancar).</p>
+<h2 id="42-trabajo-con-archivos-y-directorios-desde-la-terminal">4.2. Trabajo con archivos y directorios desde la terminal<a class="headerlink" href="#42-trabajo-con-archivos-y-directorios-desde-la-terminal" title="Permanent link">&para;</a></h2>
+<p>La <strong>terminal</strong> (o consola) permite manejar el sistema escribiendo órdenes. Todo lo que se hace con el explorador de archivos (crear carpetas, copiar, mover, borrar...) se puede hacer también con comandos, y en un servidor sin entorno gráfico es la única forma de hacerlo.</p>
+<p>Al abrirla aparece el <strong>prompt</strong>, que indica que el sistema espera una orden:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>alumno@ubuntu:~$
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>alumno</code></td>
+<td>Usuario con el que se ha iniciado sesión</td>
+</tr>
+<tr>
+<td><code>ubuntu</code></td>
+<td>Nombre del equipo</td>
+</tr>
+<tr>
+<td><code>~</code></td>
+<td>Directorio en el que te encuentras (<code>~</code> = tu directorio personal)</td>
+</tr>
+<tr>
+<td><code>$</code></td>
+<td>Usuario normal (en el administrador, <code>root</code>, el prompt termina en <code>#</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="421-sintaxis-de-un-comando">4.2.1. Sintaxis de un comando<a class="headerlink" href="#421-sintaxis-de-un-comando" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>comando [opciones] [argumentos]
+</code></pre></div>
+<ul>
+<li><strong>Opciones</strong>: modifican el comportamiento del comando. Empiezan por <code>-</code> y se pueden combinar (<code>ls -l -a</code> equivale a <code>ls -la</code>).</li>
+<li><strong>Argumentos</strong>: indican sobre qué actúa el comando (un archivo, un directorio...).</li>
+<li>Los corchetes indican que esa parte es <strong>opcional</strong>: no se escriben.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Mayúsculas y minúsculas</p>
+<p>GNU/Linux <strong>distingue entre mayúsculas y minúsculas</strong>: <code>Proyecto</code>, <code>proyecto</code> y <code>PROYECTO</code> son tres nombres distintos. Lo mismo ocurre con los comandos y sus opciones.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Autocompletar con el tabulador</p>
+<p>Si escribes el principio de un nombre y pulsas <strong>Tab</strong>, la terminal lo completa. Si hay varias posibilidades, pulsa <strong>Tab</strong> dos veces para verlas. Ahorra tiempo y evita errores al escribir.</p>
+</div>
+<h3 id="422-rutas-absolutas-y-relativas">4.2.2. Rutas absolutas y relativas<a class="headerlink" href="#422-rutas-absolutas-y-relativas" title="Permanent link">&para;</a></h3>
+<p>Una <strong>ruta</strong> indica dónde está un archivo o directorio dentro del árbol de directorios (ver 4.1).</p>
+<table>
+<thead>
+<tr>
+<th>Símbolo</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/</code></td>
+<td>Directorio raíz (al principio de una ruta) o separador entre directorios</td>
+</tr>
+<tr>
+<td><code>~</code></td>
+<td>Directorio personal del usuario (p. ej. <code>/home/alumno</code>)</td>
+</tr>
+<tr>
+<td><code>.</code></td>
+<td>Directorio actual</td>
+</tr>
+<tr>
+<td><code>..</code></td>
+<td>Directorio padre (el que contiene al actual)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Ruta absoluta</strong>: empieza por <code>/</code> y describe el camino completo desde la raíz. Funciona igual estés donde estés.
+  <code>/home/alumno/proyecto/css/estilos.css</code></li>
+<li><strong>Ruta relativa</strong>: no empieza por <code>/</code> y se interpreta a partir del directorio en el que estás.
+  Si estás en <code>/home/alumno/proyecto</code>, la ruta <code>css/estilos.css</code> lleva al mismo archivo.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Nombres con espacios</p>
+<p>Si un nombre contiene espacios, escríbelo entre comillas (<code>cd "mis documentos"</code>). Para evitar problemas, en informática es habitual no usar espacios ni tildes en los nombres: <code>mis_documentos</code>.</p>
+</div>
+<h3 id="423-pwd-mostrar-el-directorio-actual">4.2.3. <code>pwd</code> — mostrar el directorio actual<a class="headerlink" href="#423-pwd-mostrar-el-directorio-actual" title="Permanent link">&para;</a></h3>
+<p><em>Print working directory.</em> Muestra la <strong>ruta absoluta</strong> del directorio en el que te encuentras.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">pwd</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>/home/alumno/proyecto/css
+</code></pre></div>
+<p>El prompt también indica dónde estás, pero de forma abreviada (<code>~/proyecto/css</code>); <code>pwd</code> da siempre la ruta completa. Es útil para comprobar dónde has llegado después de varios <code>cd</code>.</p>
+<h3 id="424-cd-cambiar-de-directorio">4.2.4. <code>cd</code> — cambiar de directorio<a class="headerlink" href="#424-cd-cambiar-de-directorio" title="Permanent link">&para;</a></h3>
+<p><em>Change directory.</em> Cambia el directorio de trabajo.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">cd</span><span class="w"> </span>/etc<span class="w">          </span><span class="c1"># ruta absoluta: va a /etc</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nb">cd</span><span class="w"> </span>proyecto<span class="w">      </span><span class="c1"># ruta relativa: entra en "proyecto" dentro del directorio actual</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nb">cd</span><span class="w"> </span>..<span class="w">            </span><span class="c1"># sube al directorio padre</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="nb">cd</span><span class="w"> </span>../..<span class="w">         </span><span class="c1"># sube dos niveles</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="nb">cd</span><span class="w"> </span>~<span class="w">             </span><span class="c1"># vuelve al directorio personal</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="nb">cd</span><span class="w">               </span><span class="c1"># sin argumentos: también vuelve al directorio personal</span>
+</code></pre></div>
+<h3 id="425-ls-listar-el-contenido-de-un-directorio">4.2.5. <code>ls</code> — listar el contenido de un directorio<a class="headerlink" href="#425-ls-listar-el-contenido-de-un-directorio" title="Permanent link">&para;</a></h3>
+<p><em>List.</em> Muestra los archivos y directorios. Sin argumentos, lista el directorio actual.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>ls<span class="w">               </span><span class="c1"># contenido del directorio actual</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>ls<span class="w"> </span>/etc<span class="w">          </span><span class="c1"># contenido de otro directorio</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>ls<span class="w"> </span>-l<span class="w">            </span><span class="c1"># formato largo: permisos, propietario, tamaño, fecha...</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>ls<span class="w"> </span>-a<span class="w">            </span><span class="c1"># incluye los archivos ocultos</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>ls<span class="w"> </span>-lh<span class="w">           </span><span class="c1"># formato largo con tamaños legibles (K, M, G)</span>
+</code></pre></div>
+<div class="admonition info">
+<p class="admonition-title">Archivos ocultos</p>
+<p>En GNU/Linux, un archivo o directorio es <strong>oculto</strong> si su nombre empieza por un punto (p. ej. <code>.bashrc</code>). <code>ls -a</code> también muestra las entradas <code>.</code> y <code>..</code>, que existen en todos los directorios.</p>
+</div>
+<h3 id="426-mkdir-crear-directorios">4.2.6. <code>mkdir</code> — crear directorios<a class="headerlink" href="#426-mkdir-crear-directorios" title="Permanent link">&para;</a></h3>
+<p><em>Make directory.</em></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>mkdir<span class="w"> </span>proyecto<span class="w">                  </span><span class="c1"># crea un directorio</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>mkdir<span class="w"> </span>css<span class="w"> </span>js<span class="w"> </span>img<span class="w">                </span><span class="c1"># crea varios a la vez</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>proyecto/assets/img<span class="w">    </span><span class="c1"># crea también los directorios intermedios que no existan</span>
+</code></pre></div>
+<p>Sin <code>-p</code>, si <code>proyecto/assets</code> no existe, <code>mkdir proyecto/assets/img</code> da error.</p>
+<h3 id="427-nano-editar-archivos-de-texto">4.2.7. <code>nano</code> — editar archivos de texto<a class="headerlink" href="#427-nano-editar-archivos-de-texto" title="Permanent link">&para;</a></h3>
+<p>Editor de texto que funciona dentro de la terminal. Si el archivo no existe, lo crea al guardar.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>nano<span class="w"> </span>index.html
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Atajo</th>
+<th>Acción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ctrl</code> + <code>O</code></td>
+<td>Guardar (pide confirmar el nombre: pulsa <code>Intro</code>)</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> + <code>X</code></td>
+<td>Salir (si hay cambios sin guardar, pregunta si quieres guardarlos)</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> + <code>K</code></td>
+<td>Cortar la línea actual</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> + <code>U</code></td>
+<td>Pegar lo cortado</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> + <code>W</code></td>
+<td>Buscar texto</td>
+</tr>
+</tbody>
+</table>
+<p>En la parte inferior de <code>nano</code> aparecen los atajos; el símbolo <code>^</code> significa <code>Ctrl</code>.</p>
+<h3 id="428-touch-crear-archivos-vacios">4.2.8. <code>touch</code> — crear archivos vacíos<a class="headerlink" href="#428-touch-crear-archivos-vacios" title="Permanent link">&para;</a></h3>
+<p>Crea uno o varios archivos <strong>vacíos</strong>. Es más rápido que abrir <code>nano</code> cuando solo necesitas que el archivo exista.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>touch<span class="w"> </span>index.html<span class="w">                     </span><span class="c1"># crea un archivo vacío</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>touch<span class="w"> </span>contacto.html<span class="w"> </span>estilos.css<span class="w">      </span><span class="c1"># crea varios a la vez</span>
+</code></pre></div>
+<p>Si el archivo <strong>ya existe</strong>, <code>touch</code> no borra ni cambia su contenido: solo actualiza su fecha de modificación.</p>
+<h3 id="429-cat-mostrar-el-contenido-de-un-archivo">4.2.9. <code>cat</code> — mostrar el contenido de un archivo<a class="headerlink" href="#429-cat-mostrar-el-contenido-de-un-archivo" title="Permanent link">&para;</a></h3>
+<p><em>Concatenate.</em> Muestra en pantalla el contenido de uno o varios archivos de texto.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>cat<span class="w"> </span>index.html<span class="w">               </span><span class="c1"># muestra el archivo</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>cat<span class="w"> </span>cabecera.html<span class="w"> </span>pie.html<span class="w">   </span><span class="c1"># muestra uno detrás de otro (los "concatena")</span>
+</code></pre></div>
+<p>Es útil para consultar archivos cortos sin abrir un editor.</p>
+<h3 id="4210-cp-copiar-archivos-y-directorios">4.2.10. <code>cp</code> — copiar archivos y directorios<a class="headerlink" href="#4210-cp-copiar-archivos-y-directorios" title="Permanent link">&para;</a></h3>
+<p><em>Copy.</em> Sintaxis: <code>cp origen destino</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>cp<span class="w"> </span>index.html<span class="w"> </span>index_copia.html<span class="w">   </span><span class="c1"># copia con otro nombre en el mismo directorio</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>cp<span class="w"> </span>index.html<span class="w"> </span>backup/<span class="w">            </span><span class="c1"># copia dentro del directorio backup (mismo nombre)</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>cp<span class="w"> </span>-r<span class="w"> </span>proyecto<span class="w"> </span>proyecto_v2<span class="w">       </span><span class="c1"># copia un directorio con todo su contenido</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>cp<span class="w"> </span>-i<span class="w"> </span>index.html<span class="w"> </span>backup/<span class="w">         </span><span class="c1"># pregunta antes de sobrescribir</span>
+</code></pre></div>
+<ul>
+<li>Para copiar un <strong>directorio</strong> es obligatorio <code>-r</code> (<em>recursivo</em>); sin ella, <code>cp</code> lo omite y avisa.</li>
+<li>Si en el destino ya existe un archivo con ese nombre, <code>cp</code> lo <strong>sobrescribe sin preguntar</strong> (salvo que uses <code>-i</code>).</li>
+</ul>
+<h3 id="4211-mv-mover-y-renombrar">4.2.11. <code>mv</code> — mover y renombrar<a class="headerlink" href="#4211-mv-mover-y-renombrar" title="Permanent link">&para;</a></h3>
+<p><em>Move.</em> Sintaxis: <code>mv origen destino</code>. Sirve para <strong>dos cosas</strong>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>mv<span class="w"> </span>estilos.css<span class="w"> </span>css/<span class="w">              </span><span class="c1"># mover: lleva el archivo al directorio css</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>mv<span class="w"> </span>inicio.html<span class="w"> </span>index.html<span class="w">        </span><span class="c1"># renombrar: mismo directorio, nombre nuevo</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>mv<span class="w"> </span>proyecto_v2<span class="w"> </span>/tmp/<span class="w">             </span><span class="c1"># también mueve directorios (no necesita -r)</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>mv<span class="w"> </span>-i<span class="w"> </span>index.html<span class="w"> </span>backup/<span class="w">         </span><span class="c1"># pregunta antes de sobrescribir</span>
+</code></pre></div>
+<p>Igual que <code>cp</code>, si el destino ya existe lo <strong>sobrescribe sin preguntar</strong> salvo con <code>-i</code>.</p>
+<h3 id="4212-rm-borrar-archivos-y-directorios">4.2.12. <code>rm</code> — borrar archivos y directorios<a class="headerlink" href="#4212-rm-borrar-archivos-y-directorios" title="Permanent link">&para;</a></h3>
+<p><em>Remove.</em></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>rm<span class="w"> </span>notas.txt<span class="w">              </span><span class="c1"># borra un archivo</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>rm<span class="w"> </span>a.txt<span class="w"> </span>b.txt<span class="w">            </span><span class="c1"># borra varios</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>rm<span class="w"> </span>-i<span class="w"> </span>notas.txt<span class="w">           </span><span class="c1"># pide confirmación antes de borrar</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>rm<span class="w"> </span>-r<span class="w"> </span>proyecto_viejo<span class="w">      </span><span class="c1"># borra un directorio con todo su contenido</span>
+</code></pre></div>
+<p>Sin <code>-r</code>, <code>rm</code> no borra directorios y muestra un error.</p>
+<div class="admonition danger">
+<p class="admonition-title">rm no usa papelera</p>
+<p>Lo que se borra con <code>rm</code> <strong>desaparece directamente</strong>, no va a la papelera y no se puede recuperar. Revisa bien el comando antes de pulsar <code>Intro</code>, sobre todo con <code>rm -r</code>.</p>
+</div>
+<h3 id="4213-rmdir-borrar-directorios-vacios">4.2.13. <code>rmdir</code> — borrar directorios vacíos<a class="headerlink" href="#4213-rmdir-borrar-directorios-vacios" title="Permanent link">&para;</a></h3>
+<p><em>Remove directory.</em> Borra un directorio <strong>solo si está vacío</strong>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>rmdir<span class="w"> </span>pruebas
+</code></pre></div>
+<p>Si el directorio contiene algo, da error («El directorio no está vacío») y no borra nada. Por eso es más seguro que <code>rm -r</code>: nunca elimina archivos por descuido.</p>
+<h3 id="4214-obtener-ayuda-man-y-help">4.2.14. Obtener ayuda: <code>man</code> y <code>--help</code><a class="headerlink" href="#4214-obtener-ayuda-man-y-help" title="Permanent link">&para;</a></h3>
+<p>No hace falta memorizar todas las opciones de cada comando: el propio sistema las documenta.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>man<span class="w"> </span>ls<span class="w">        </span><span class="c1"># manual completo del comando ls</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>ls<span class="w"> </span>--help<span class="w">     </span><span class="c1"># resumen breve de sus opciones</span>
+</code></pre></div>
+<p>Dentro de <code>man</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Tecla</th>
+<th>Acción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flechas / <code>Espacio</code></td>
+<td>Desplazarse por el manual</td>
+</tr>
+<tr>
+<td><code>/</code> + texto</td>
+<td>Buscar ese texto (<code>n</code> salta a la siguiente coincidencia)</td>
+</tr>
+<tr>
+<td><code>q</code></td>
+<td>Salir</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">El caso de cd</p>
+<p><code>cd</code> no es un programa, sino una orden interna de la propia terminal, así que <code>man cd</code> no encuentra nada. Su ayuda se consulta con <code>help cd</code>.</p>
+</div>
+<h3 id="4215-history-ordenes-anteriores">4.2.15. <code>history</code> — órdenes anteriores<a class="headerlink" href="#4215-history-ordenes-anteriores" title="Permanent link">&para;</a></h3>
+<p>Muestra, numeradas, las órdenes que has escrito en la terminal.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="nb">history</span>
+</code></pre></div>
+<p>Para no volver a escribir una orden, usa las flechas <strong>↑</strong> y <strong>↓</strong>: recorren el historial y puedes editar la orden antes de pulsar <code>Intro</code>.</p>
+<h3 id="4216-comodines">4.2.16. Comodines<a class="headerlink" href="#4216-comodines" title="Permanent link">&para;</a></h3>
+<p>Los <strong>comodines</strong> permiten referirse a <strong>varios archivos a la vez</strong> mediante un patrón, en lugar de escribir sus nombres uno a uno. Se pueden usar con cualquier comando que reciba nombres de archivo: <code>ls</code>, <code>cp</code>, <code>mv</code>, <code>rm</code>, <code>cat</code>...</p>
+<table>
+<thead>
+<tr>
+<th>Comodín</th>
+<th>Significado</th>
+<th>Ejemplo</th>
+<th>Coincide con</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>*</code></td>
+<td>Cualquier cadena de caracteres (incluso ninguno)</td>
+<td><code>*.html</code></td>
+<td><code>index.html</code>, <code>contacto.html</code></td>
+</tr>
+<tr>
+<td><code>?</code></td>
+<td>Exactamente un carácter cualquiera</td>
+<td><code>foto?.jpg</code></td>
+<td><code>foto1.jpg</code>, <code>fotoA.jpg</code> (no <code>foto10.jpg</code>)</td>
+</tr>
+<tr>
+<td><code>[ ]</code></td>
+<td>Un carácter de los indicados</td>
+<td><code>foto[123].jpg</code></td>
+<td><code>foto1.jpg</code>, <code>foto2.jpg</code>, <code>foto3.jpg</code></td>
+</tr>
+<tr>
+<td><code>[a-z]</code></td>
+<td>Un carácter dentro del rango</td>
+<td><code>tema[1-5].md</code></td>
+<td><code>tema1.md</code> ... <code>tema5.md</code></td>
+</tr>
+<tr>
+<td><code>[! ]</code></td>
+<td>Un carácter que <strong>no</strong> esté entre los indicados</td>
+<td><code>[!i]*</code></td>
+<td>Todo lo que no empieza por <code>i</code></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>ls<span class="w"> </span>*.html<span class="w">                   </span><span class="c1"># todos los archivos que terminan en .html</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>cp<span class="w"> </span>*.css<span class="w"> </span>css/<span class="w">               </span><span class="c1"># copia todas las hojas de estilo al directorio css</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>mv<span class="w"> </span>*.jpg<span class="w"> </span>*.png<span class="w"> </span>img/<span class="w">         </span><span class="c1"># mueve todas las imágenes jpg y png a img</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>cat<span class="w"> </span>cap?.txt<span class="w">                </span><span class="c1"># muestra cap1.txt, cap2.txt... (un solo carácter)</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>rm<span class="w"> </span>copia_*<span class="w">                  </span><span class="c1"># borra todo lo que empieza por "copia_"</span>
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>ls<span class="w"> </span>foto<span class="o">[</span><span class="m">1</span>-3<span class="o">]</span>.jpg<span class="w">            </span><span class="c1"># foto1.jpg, foto2.jpg y foto3.jpg</span>
+</code></pre></div>
+<p><strong>¿Quién interpreta los comodines?</strong> No es el comando, sino la propia terminal (el <em>shell</em>): antes de ejecutar la orden, sustituye el patrón por la lista de nombres que coinciden. Así, si en el directorio hay <code>a.html</code> y <code>b.html</code>, al escribir <code>rm *.html</code> lo que realmente se ejecuta es <code>rm a.html b.html</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Detalles a tener en cuenta</p>
+<ul>
+<li><code>*</code> <strong>no incluye los archivos ocultos</strong> (los que empiezan por punto): <code>ls *</code> no muestra <code>.bashrc</code>.</li>
+<li>Si ningún archivo coincide con el patrón, el shell lo deja tal cual y el comando da error porque busca un archivo con ese nombre literal: <code>ls *.pdf</code> → «No existe el archivo o el directorio».</li>
+<li>Entre comillas, los comodines <strong>no se expanden</strong>: <code>ls "*.html"</code> busca un archivo que se llame literalmente <code>*.html</code>.</li>
+</ul>
+</div>
+<div class="admonition danger">
+<p class="admonition-title">Comodines y rm</p>
+<p><code>rm *</code> borra <strong>todos</strong> los archivos del directorio actual, y <code>rm -r *</code> también todos sus subdirectorios, sin papelera. Antes de borrar con un comodín, <strong>prueba el mismo patrón con <code>ls</code></strong> para ver exactamente qué archivos se van a borrar:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>ls<span class="w"> </span>copia_*<span class="w">      </span><span class="c1"># 1. compruebo qué archivos coinciden</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>rm<span class="w"> </span>copia_*<span class="w">      </span><span class="c1"># 2. solo entonces los borro</span>
+</code></pre></div>
+</div>
+<h3 id="4217-ejemplo-completo-estructura-de-un-proyecto-web">4.2.17. Ejemplo completo: estructura de un proyecto web<a class="headerlink" href="#4217-ejemplo-completo-estructura-de-un-proyecto-web" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="nb">cd</span><span class="w"> </span>~<span class="w">                                   </span><span class="c1"># partimos del directorio personal</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>mi_web/css<span class="w"> </span>mi_web/js<span class="w"> </span>mi_web/img
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="nb">cd</span><span class="w"> </span>mi_web
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="nb">pwd</span><span class="w">                                    </span><span class="c1"># comprobamos dónde estamos: /home/alumno/mi_web</span>
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>nano<span class="w"> </span>index.html<span class="w">                        </span><span class="c1"># escribimos la página y guardamos</span>
+<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>nano<span class="w"> </span>estilos.css<span class="w">                       </span><span class="c1"># creamos la hoja de estilos... en el sitio equivocado</span>
+<a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>mv<span class="w"> </span>estilos.css<span class="w"> </span>css/<span class="w">                    </span><span class="c1"># la movemos a su carpeta</span>
+<a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>ls<span class="w"> </span>-l<span class="w"> </span>css<span class="w">                              </span><span class="c1"># comprobamos que está allí</span>
+<a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a>cat<span class="w"> </span>index.html<span class="w">                         </span><span class="c1"># revisamos el contenido de la página</span>
+<a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a><span class="nb">cd</span><span class="w"> </span>..
+<a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a>cp<span class="w"> </span>-r<span class="w"> </span>mi_web<span class="w"> </span>mi_web_backup<span class="w">             </span><span class="c1"># copia de seguridad del proyecto</span>
+<a id="__codelineno-18-12" name="__codelineno-18-12" href="#__codelineno-18-12"></a>rm<span class="w"> </span>-r<span class="w"> </span>mi_web_backup<span class="w">                    </span><span class="c1"># (cuando ya no la necesitemos)</span>
+</code></pre></div>
+<h3 id="4218-resumen">4.2.18. Resumen<a class="headerlink" href="#4218-resumen" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Para qué sirve</th>
+<th>Opciones más usadas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pwd</code></td>
+<td>Mostrar el directorio actual</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>cd</code></td>
+<td>Cambiar de directorio</td>
+<td><code>cd ..</code>, <code>cd ~</code></td>
+</tr>
+<tr>
+<td><code>ls</code></td>
+<td>Listar contenido</td>
+<td><code>-l</code>, <code>-a</code>, <code>-h</code></td>
+</tr>
+<tr>
+<td><code>mkdir</code></td>
+<td>Crear directorios</td>
+<td><code>-p</code></td>
+</tr>
+<tr>
+<td><code>nano</code></td>
+<td>Crear y editar archivos de texto</td>
+<td><code>Ctrl+O</code> guardar, <code>Ctrl+X</code> salir</td>
+</tr>
+<tr>
+<td><code>touch</code></td>
+<td>Crear archivos vacíos</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>cat</code></td>
+<td>Mostrar el contenido de archivos</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>cp</code></td>
+<td>Copiar</td>
+<td><code>-r</code>, <code>-i</code></td>
+</tr>
+<tr>
+<td><code>mv</code></td>
+<td>Mover o renombrar</td>
+<td><code>-i</code></td>
+</tr>
+<tr>
+<td><code>rm</code></td>
+<td>Borrar (sin papelera)</td>
+<td><code>-r</code>, <code>-i</code></td>
+</tr>
+<tr>
+<td><code>rmdir</code></td>
+<td>Borrar directorios vacíos</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>man</code>, <code>--help</code></td>
+<td>Consultar la ayuda de un comando</td>
+<td><code>q</code> para salir de <code>man</code></td>
+</tr>
+<tr>
+<td><code>history</code></td>
+<td>Ver las órdenes anteriores</td>
+<td>Flechas ↑ ↓</td>
+</tr>
+<tr>
+<td><code>*</code>, <code>?</code>, <code>[ ]</code></td>
+<td>Comodines: varios archivos a la vez</td>
+<td>Probar con <code>ls</code> antes de <code>rm</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="43-administracion-de-discos-particiones-y-volumenes">4.3. Administración de discos: particiones y volúmenes<a class="headerlink" href="#43-administracion-de-discos-particiones-y-volumenes" title="Permanent link">&para;</a></h2>
+<p><strong>Particionar</strong> un disco consiste en dividirlo lógicamente en secciones independientes, cada una con su propio sistema de archivos.</p>
+<p><strong>Esquemas de particionado:</strong></p>
+<ul>
+<li><strong>MBR</strong>: hasta 4 particiones primarias, o 3 primarias + 1 extendida que puede contener varias particiones lógicas.</li>
+<li><strong>GPT</strong>: hasta 128 particiones sin necesidad de particiones extendidas, y discos de mayor capacidad.</li>
+</ul>
+<p><strong>Volúmenes:</strong></p>
+<ul>
+<li><strong>Disco básico (Windows)</strong>: cada partición es un volumen independiente.</li>
+<li><strong>Disco dinámico (Windows)</strong>: permite crear volúmenes que abarcan varios discos físicos (distribuidos, reflejados...).</li>
+<li><strong>LVM - Logical Volume Manager (Linux)</strong>: capa de abstracción entre las particiones físicas y el sistema de archivos, formada por:<ul>
+<li><strong>PV (Physical Volume)</strong>: partición o disco físico.</li>
+<li><strong>VG (Volume Group)</strong>: agrupación de uno o varios PV.</li>
+<li><strong>LV (Logical Volume)</strong>: "partición virtual" creada dentro de un VG, que se puede redimensionar con mucha más flexibilidad que una partición tradicional.</li>
+</ul>
+</li>
+</ul>
+<p><strong>Herramientas de gestión de discos:</strong></p>
+<table>
+<thead>
+<tr>
+<th>SO</th>
+<th>Herramienta gráfica</th>
+<th>Herramienta por comandos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td>Administración de discos</td>
+<td><code>diskpart</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td>GParted</td>
+<td><code>fdisk</code>, <code>parted</code>, <code>lvm</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>RAID (Redundant Array of Independent Disks):</strong> combina varios discos físicos en una única unidad lógica para mejorar el rendimiento, la tolerancia a fallos, o ambas cosas.</p>
+<table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Nombre</th>
+<th>Discos mínimos</th>
+<th>Tolerancia a fallos</th>
+<th>Capacidad útil</th>
+<th>Idea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RAID 0</td>
+<td>Seccionado (<em>striping</em>)</td>
+<td>2</td>
+<td>Ninguna: un fallo pierde todos los datos</td>
+<td>100 % (suma de discos)</td>
+<td>Reparte los datos en bloques entre los discos para maximizar la velocidad</td>
+</tr>
+<tr>
+<td>RAID 1</td>
+<td>Reflejado (<em>mirroring</em>)</td>
+<td>2</td>
+<td>Tolera el fallo de un disco</td>
+<td>50 % (duplicada)</td>
+<td>Duplica los mismos datos en dos discos</td>
+</tr>
+<tr>
+<td>RAID 5</td>
+<td>Con paridad distribuida</td>
+<td>3</td>
+<td>Tolera el fallo de un disco</td>
+<td>(n-1)/n del total</td>
+<td>Reparte datos y paridad entre todos los discos: si uno falla, se reconstruye a partir de la paridad</td>
+</tr>
+</tbody>
+</table>
+<p>En Windows, estos niveles corresponden a los "discos dinámicos" ya mencionados (volumen seccionado = RAID 0, volumen reflejado = RAID 1); en Linux se gestionan por software con <code>mdadm</code>. Los servidores dedicados suelen usar además una controladora RAID hardware, más rápida y transparente para el sistema operativo.</p>
+<div class="admonition warning">
+<p class="admonition-title">RAID no es una copia de seguridad</p>
+<p>El RAID protege frente al fallo de un disco, pero no frente a un borrado accidental, un ataque de ransomware o un error humano, que se replican igual en todos los discos del conjunto. Sigue siendo necesaria una copia de seguridad independiente (ver 4.4).</p>
+</div>
+<p><strong>Cuotas de disco:</strong> permiten limitar el espacio que cada usuario puede ocupar en un volumen compartido, evitando que uno solo agote el espacio disponible para el resto.</p>
+<ul>
+<li><strong>Windows</strong>: se habilitan por volumen NTFS (propiedades del disco → pestaña Cuota, o mediante directiva de grupo), definiendo un límite y, opcionalmente, un nivel de advertencia previo.</li>
+<li><strong>Linux</strong>: el subsistema <code>quota</code> (comandos <code>edquota</code> para configurar y <code>repquota</code> para consultar) sobre sistemas de archivos que lo admitan (ext4 con las opciones <code>usrquota</code>/<code>grpquota</code>).</li>
+</ul>
+<h2 id="44-copias-de-seguridad-y-restauracion">4.4. Copias de seguridad y restauración<a class="headerlink" href="#44-copias-de-seguridad-y-restauracion" title="Permanent link">&para;</a></h2>
+<p>Una <strong>copia de seguridad (backup)</strong> es una duplicación de la información que permite recuperarla ante un borrado accidental, un fallo de hardware, un ataque (p. ej. ransomware) o un desastre.</p>
+<p><strong>Tipos de copia de seguridad:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Qué copia</th>
+<th>Ventaja</th>
+<th>Inconveniente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Completa</td>
+<td>Todos los datos seleccionados</td>
+<td>Restauración simple (una sola copia)</td>
+<td>Ocupa más espacio y tiempo</td>
+</tr>
+<tr>
+<td>Incremental</td>
+<td>Solo lo cambiado desde la última copia (de cualquier tipo)</td>
+<td>Rápida y ligera</td>
+<td>Restaurar requiere la completa + todas las incrementales, en orden</td>
+</tr>
+<tr>
+<td>Diferencial</td>
+<td>Solo lo cambiado desde la última copia <strong>completa</strong></td>
+<td>Restauración más simple que la incremental</td>
+<td>Crece con el tiempo hasta la siguiente completa</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Estrategia recomendada — regla 3-2-1:</strong> mantener al menos <strong>3</strong> copias de los datos, en <strong>2</strong> soportes distintos, con <strong>1</strong> copia fuera de las instalaciones (offsite/nube).</p>
+<p><strong>Herramientas habituales:</strong> Copia de seguridad y restauración / Historial de archivos (Windows), Time Machine (macOS), <code>rsync</code> y <code>tar</code> (Linux), soluciones en la nube (OneDrive, Google Drive).</p>
+<div class="admonition warning">
+<p class="admonition-title">Una copia sin probar no es una copia fiable</p>
+<p>Es tan importante hacer copias de seguridad como <strong>verificar periódicamente que se pueden restaurar</strong> correctamente. Una copia corrupta o incompleta solo se descubre, en el peor de los casos, cuando ya se necesita.</p>
+</div>
+<!-- Actividades ocultas temporalmente
+
+## Actividades
+
+**Actividad 4.1 — Particionado y volúmenes**
+{: .actividad-titulo}
+
+En una máquina virtual Linux, añade un disco virtual adicional, particiónalo con `fdisk` o `parted`, formatea la partición con `ext4` y móntala de forma persistente en `/mnt/datos` (editando `/etc/fstab`). Repite el proceso creando un volumen lógico LVM (PV, VG, LV) sobre otro disco adicional y compara ambos enfoques.
+
+**Actividad 4.2 — Estrategia de copias de seguridad**
+{: .actividad-titulo}
+
+Plantea una estrategia de copia de seguridad 3-2-1 para los datos de una pequeña empresa (documentos de facturación, código fuente de un proyecto y una base de datos). Indica qué tipo de copia (completa, incremental o diferencial) aplicarías cada día de la semana y justifica la elección en términos de espacio ocupado y tiempo de restauración.
+
+-->
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pie" >
+        
+          
+          <a href="../plantilla-informe-instalacion/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Plantilla: informe técnico de instalación">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Plantilla: informe técnico de instalación
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../ut5/" class="md-footer__link md-footer__link--next" aria-label="Siguiente: UT5. Administración de sistemas GNU/Linux">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Siguiente
+              </span>
+              <div class="md-ellipsis">
+                UT5. Administración de sistemas GNU/Linux
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.top", "navigation.footer", "search.highlight", "search.suggest", "content.code.copy", "toc.follow", "toc.integrate"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
